@@ -70,3 +70,19 @@ Comparing the selected checkpoints photo by photo, partial fine-tuning corrected
 As an export check, I rebuilt both validation confusion matrices from the 10,100 saved predictions. I also loaded both published checkpoints on CPU and compared 16 photos against the T4 predictions. The partial model matched all 16. The control matched 15. For pizza image `3314176.jpg`, the CPU model ranked pizza 0.0055 logit units above grilled cheese sandwich, which the T4 had ranked first. The table uses the recorded T4 results.
 
 Session 04 is complete. In Session 05 I plan to compare full fine-tuning with this partial model. The 25,250 official test photos remain reserved for final evaluation.
+
+## Session 05 · Can the earlier layers improve on partial fine-tuning?
+
+I started both models from the selected Session 04 checkpoint and trained for three more epochs on the same 65,624 photos. The partial model updated the classifier and last residual stage. The full model also updated the earlier layers. I gave those earlier layers a small initial learning rate of 0.00003 to adjust their pretrained features gradually. The last stage started at 0.0003 and the classifier at 0.003 in both runs. Each rate halved after each epoch, and batch-normalization running statistics stayed fixed. [Executed notebook](05_Full_Fine_Tuning.ipynb)
+
+| Validation checkpoint | Additional epoch | Top-1 | Top-5 | Macro F1 | Training and validation time |
+|---|---:|---:|---:|---:|---:|
+| Session 04 starting weights | 0 | 63.03% | 85.63% | 0.6289 | — |
+| Continued partial training | 3 | 65.82% | 87.40% | 0.6573 | 20.37 min |
+| Full fine-tuning | 3 | 66.59% | 87.97% | 0.6652 | 19.36 min |
+
+Both runs had their highest validation macro F1 at the final epoch. Continuing partial training gained 2.79 percentage points in Top-1 over the starting checkpoint. Updating the earlier layers added 0.77 points over that matched control. The timings sum the three training and validation loops on a Tesla T4. They exclude data staging and final checkpoint verification and represent one run per recipe. [Epoch metrics and confusion matrices](Artifacts/session05_full_finetuning/validation.json)
+
+On the same 10,100 validation photos, full fine-tuning corrected 202 mistakes made by the partial model and introduced 124. Greek salads called caprese salad fell from 9 per 100 at the start to 4 with continued partial training and 3 with full training. Hamburgers called pulled pork sandwiches went from 3 per 100 to 6 in both runs. [Per-photo predictions](Artifacts/session05_full_finetuning/validation_predictions.csv) · [Examples of corrections and regressions](Artifacts/session05_full_finetuning/paired_changes.png)
+
+I verified that the exported predictions follow the Session 01 validation manifest and reproduced both confusion matrices, Top-1 scores, macro F1 scores and paired counts. The Top-5 results come from the notebook's saved evaluation. I carry the full checkpoint forward as the ResNet-18 reference for later model comparisons. The 25,250 official test photos remain reserved. [Selected full checkpoint](Artifacts/session05_full_finetuning/full/best.pt) · [Partial control checkpoint](Artifacts/session05_full_finetuning/partial/best.pt)

@@ -42,7 +42,7 @@ Freezing the backbone reduced Greek salad predictions called caprese salad from 
 | 02 | [Train from scratch](02_ResNet18_From_Scratch.ipynb) | [Scratch checkpoint](Artifacts/session02_resnet18_scratch/best.pt) | [Metrics and confusion matrix](Artifacts/session02_resnet18_scratch/validation.json) |
 | 03 | [Freeze the backbone](03_Frozen_Pretrained_ResNet18.ipynb) | [Frozen-backbone checkpoint](Artifacts/session03_resnet18_frozen/best.pt) | [Metrics and comparison](Artifacts/session03_resnet18_frozen/validation.json) |
 
-To reproduce from a fresh clone in Colab, copy this project folder into My Drive → Colab Notebooks, name it `Project 03 - Intelligent Food and Retail Product Recognition` (or edit `PROJECT` in the notebook), and open the session notebook with a GPU runtime. Keep the included `Artifacts` directory and both preparation scripts in the project. Session 03 reads the saved Session 02 validation report. Each notebook writes its own resume checkpoint to Drive. The published `best.pt` files contain the full selected model weights, class order and configuration.
+To reproduce from a fresh clone in Colab, copy this project folder into My Drive → Colab Notebooks and set `PROJECT` in the setup cell to its exact Drive path. Session 05 uses `Project 03: Intelligent Food and Retail Product Recognition`. The setup cell checks for `colab_food101.py` in that folder. Open the notebook with a GPU runtime. Keep the included `Artifacts` directory and both preparation scripts in the project. Session 03 reads the saved Session 02 validation report. Each notebook writes its own resume checkpoint to Drive. The published `best.pt` files contain the full selected model weights, class order and configuration.
 
 ## Session 04 · Partial fine-tuning
 
@@ -53,6 +53,18 @@ Starting from the Session 03 epoch-7 checkpoint, I trained each model for three 
 | Classifier only | 2 | 58.47% | 82.16% | 0.5829 |
 | Final residual stage and classifier | 3 | **63.03%** | **85.63%** | **0.6289** |
 
-Allowing the last stage to adapt yielded 461 more correct predictions on 10,100 validation photos. At the same third epoch, the partially fine-tuned model also led the control by 4.59 percentage points in Top-1. Full fine-tuning is the next planned comparison. [Executed notebook](04_Partial_Fine_Tuning.ipynb) · [Session report](PROJECT_REPORT.md) · [Validation results](Artifacts/session04_partial_finetuning/validation.json)
+Allowing the last stage to adapt yielded 461 more correct predictions on 10,100 validation photos. At the same third epoch, the partially fine-tuned model also led the control by 4.59 percentage points in Top-1. Session 05 continues from these selected partial weights. [Executed notebook](04_Partial_Fine_Tuning.ipynb) · [Session report](PROJECT_REPORT.md) · [Validation results](Artifacts/session04_partial_finetuning/validation.json)
 
 To reproduce the comparison, open the Session 04 notebook in the same Colab project and run all cells on a GPU. It reads the Session 03 selected weights and validation report, then saves progress after each epoch. The selected weights for both runs are available here. [Classifier-only checkpoint](Artifacts/session04_partial_finetuning/head_only/best.pt) · [Partial fine-tuning checkpoint](Artifacts/session04_partial_finetuning/layer4_and_head/best.pt)
+
+## Session 05 · Full fine-tuning
+
+Starting from the Session 04 checkpoint, I compared three more epochs of partial training with three epochs of full fine-tuning on a Tesla T4. Both models saw the same 224 × 224 crops. Epoch 3 had the highest validation macro F1 for each run.
+
+| ResNet-18 checkpoint | Top-1 | Top-5 | Macro F1 |
+|---|---:|---:|---:|
+| Session 04 starting weights | 63.03% | 85.63% | 0.6289 |
+| Continued partial training | 65.82% | 87.40% | 0.6573 |
+| Full fine-tuning | **66.59%** | **87.97%** | **0.6652** |
+
+The full model correctly classified 6,726 of 10,100 validation photos, 78 more than the matched partial model. I selected the full checkpoint as the current ResNet-18 validation reference. The official test split remains reserved. [Executed notebook](05_Full_Fine_Tuning.ipynb) · [Full checkpoint](Artifacts/session05_full_finetuning/full/best.pt) · [Partial checkpoint](Artifacts/session05_full_finetuning/partial/best.pt) · [Session report](PROJECT_REPORT.md)
