@@ -68,3 +68,15 @@ Starting from the Session 04 checkpoint, I compared three more epochs of partial
 | Full fine-tuning | **66.59%** | **87.97%** | **0.6652** |
 
 The full model correctly classified 6,726 of 10,100 validation photos, 78 more than the matched partial model. I selected the full checkpoint as the current ResNet-18 validation reference. The official test split remains reserved. [Executed notebook](05_Full_Fine_Tuning.ipynb) · [Full checkpoint](Artifacts/session05_full_finetuning/full/best.pt) · [Partial checkpoint](Artifacts/session05_full_finetuning/partial/best.pt) · [Session report](PROJECT_REPORT.md)
+
+## Session 06 · Mobile model selection
+
+I selected **MobileNetV3-Large** for the demo. It had the highest validation macro F1 and the shortest median inference time. EfficientNet-B0 produced the smallest export.
+
+| Model | Top-1 | Top-5 | Macro F1 | FP32 size (MiB) | Median (ms) | p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| ResNet-18 | 66.59% | 87.97% | 0.6652 | 43.02 | 55.68 | 80.55 |
+| MobileNetV3-Large | 68.82% | 88.51% | 0.6859 | 17.13 | 17.33 | 26.40 |
+| EfficientNet-B0 | 66.54% | 87.72% | 0.6620 | 16.60 | 30.23 | 46.58 |
+
+The scores cover all 10,100 validation photos. Latency measures one prepared image on one Colab CPU thread. [Executed notebook](06_Compare_Mobile_Candidates.ipynb) · [Selected weights](Artifacts/session06_mobile_candidates/mobilenet_v3_large/best.pt) · [Measured export](Artifacts/session06_mobile_candidates/mobilenet_v3_large_fp32.ts) · [Session report](PROJECT_REPORT.md)

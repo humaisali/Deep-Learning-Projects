@@ -86,3 +86,17 @@ Both runs had their highest validation macro F1 at the final epoch. Continuing p
 On the same 10,100 validation photos, full fine-tuning corrected 202 mistakes made by the partial model and introduced 124. Greek salads called caprese salad fell from 9 per 100 at the start to 4 with continued partial training and 3 with full training. Hamburgers called pulled pork sandwiches went from 3 per 100 to 6 in both runs. [Per-photo predictions](Artifacts/session05_full_finetuning/validation_predictions.csv) · [Examples of corrections and regressions](Artifacts/session05_full_finetuning/paired_changes.png)
 
 I verified that the exported predictions follow the Session 01 validation manifest and reproduced both confusion matrices, Top-1 scores, macro F1 scores and paired counts. The Top-5 results come from the notebook's saved evaluation. I carry the full checkpoint forward as the ResNet-18 reference for later model comparisons. The 25,250 official test photos remain reserved. [Selected full checkpoint](Artifacts/session05_full_finetuning/full/best.pt) · [Partial control checkpoint](Artifacts/session05_full_finetuning/partial/best.pt)
+
+## Session 06 · Which model should go into the demo?
+
+I trained ImageNet-pretrained MobileNetV3-Large and EfficientNet-B0 on the same 65,624 training photos at 224 × 224. Each had one classifier-only epoch followed by three full fine-tuning epochs on a Tesla T4. Both had their highest validation macro F1 at epoch 4. The Session 05 ResNet-18 had a different training history and served as my deployment reference. [Executed notebook](06_Compare_Mobile_Candidates.ipynb)
+
+| Model | Top-1 | Top-5 | Macro F1 | FP32 size (MiB) | Median (ms) | p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| ResNet-18 | 66.59% | 87.97% | 0.6652 | 43.02 | 55.68 | 80.55 |
+| MobileNetV3-Large | 68.82% | 88.51% | 0.6859 | 17.13 | 17.33 | 26.40 |
+| EfficientNet-B0 | 66.54% | 87.72% | 0.6620 | 16.60 | 30.23 | 46.58 |
+
+My selection rule kept models within 0.01 macro F1 of the best score, then favored the shortest median latency. Only MobileNetV3-Large qualified. It gained 2.23 percentage points in Top-1 over ResNet-18, used about 60% less export space, and ran about 3.2 times as fast by median latency. EfficientNet-B0 saved another 0.53 MiB but took about 13 ms longer per image than MobileNetV3-Large. I carry MobileNetV3-Large forward for ONNX export and device testing. The 25,250 test photos remain reserved. [Comparison and class-level confusion matrices](Artifacts/session06_mobile_candidates/comparison.json) · [Per-photo predictions](Artifacts/session06_mobile_candidates/validation_predictions.csv)
+
+I benchmarked the three FP32 TorchScript exports on one Colab CPU thread, batch size one, with 10 warm-up calls and 100 timed calls per model in interleaved order. Median describes a typical call and p95 describes a slower one. JPEG decoding and preprocessing are outside the timer. Phone latency still needs a device measurement. I checked the saved timings and reconstructed Top-1, macro F1 and the confusion matrices from the validation predictions. [MobileNetV3-Large export](Artifacts/session06_mobile_candidates/mobilenet_v3_large_fp32.ts) · [EfficientNet-B0 export](Artifacts/session06_mobile_candidates/efficientnet_b0_fp32.ts) · [ResNet-18 export](Artifacts/session06_mobile_candidates/resnet18_fp32.ts)
