@@ -1,6 +1,6 @@
 # Project 03 · Intelligent Food and Retail Product Recognition
 
-I’m starting with a single dish in a photo. The first experiment asks how much ResNet-18 can learn from scratch on Food-101 and how that changes when I start with ImageNet weights. Later sessions will compare mobile candidates and add Pakistani dishes. Recognizing a packaged retail product will require a dataset with product-level labels.
+This project recognizes a single dish in a photo. I compared training ResNet-18 from scratch with transfer learning on Food-101, selected MobileNetV3-Large for a browser demo, and extended its classifier with public photos of biryani and haleem. Recognizing a packaged retail product will require a dataset with product-level labels.
 
 ## Session 1 results
 
@@ -86,3 +86,9 @@ The scores cover all 10,100 validation photos. Latency measures one prepared ima
 I exported the selected MobileNetV3-Large to ONNX and scored the locked classifier once on all 25,250 official Food-101 test photos. It reached **72.95% Top-1, 92.10% Top-5 and 0.7269 macro F1**. The FP32 model is 16.51 MiB. [Executed notebook](07_Export_Evaluate_and_Demo.ipynb) · [Test results](Artifacts/session07_deployment/test_results.json) · [ONNX model](Artifacts/session07_deployment/food101.onnx)
 
 From this project directory, install the demo dependencies with `python -m pip install numpy pillow onnxruntime`, then run `python food101_demo.py`. Open `http://127.0.0.1:7860` on the same computer and choose a photo of a single dish. To try the responsive interface on a phone on your trusted Wi-Fi, start the server with `--host 0.0.0.0` and open the laptop's LAN address on port 7860. The laptop performs inference. In Colab the optional last cell accepts a photo upload. [Demo server](food101_demo.py) · [Shared preprocessing and inference](food101_inference.py)
+
+## Session 08 · Adding biryani and haleem
+
+I extended MobileNetV3-Large to **103 dishes**. It correctly classified 118 of 120 biryani photos and all 120 haleem photos on a held-out public dataset split. On the same 10,100 original validation photos, Top-1 went from 68.80% to 68.45% when the two new labels entered the competition. The published Session 07 demo serves the 101-class model. [Executed extension notebook](08_Pakistani_Dish_Extension.ipynb) · [103-class checkpoint](Artifacts/session08_pakistani_extension/best.pt) · [Session report](PROJECT_REPORT.md)
+
+To reproduce, run the notebook in the project’s Colab folder with a T4 or launch JupyterLab from the local project directory. It uses the Session 01 manifest, the Session 06 checkpoint and the existing Food-101 dataset. On the first run it downloads the public Pakistani photo archive and verifies its checksum. The recorded run used the laptop CPU. [Public dataset](https://www.kaggle.com/datasets/useractivated/dataset) · [Evaluation and timings](Artifacts/session08_pakistani_extension/evaluation.json)

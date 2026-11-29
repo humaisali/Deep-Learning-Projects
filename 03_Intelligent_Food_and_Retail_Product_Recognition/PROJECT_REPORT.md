@@ -110,3 +110,29 @@ The official test split contains 250 photos for each of the 101 dishes. The mode
 ONNX Runtime on the Windows laptop CPU took **10.43 ms median and 12.97 ms p95** over 100 timed forward passes on one prepared 224 × 224 image, with one CPU thread and ten warm-ups. This excludes upload and image preparation. The browser sends the photo to the laptop and presents five class scores. An unfamiliar dish can receive a high score because the classifier always chooses among its 101 labels. Direct phone inference and its latency remain unmeasured. [Session notebook](07_Export_Evaluate_and_Demo.ipynb) · [Browser interface](food101_demo.html)
 
 The next session extends the label set with local Pakistani dishes. I will need labeled photos and a way to keep pictures from the same meal or photo session together when splitting the data.
+
+## Session 08 · Can I add biryani and haleem while retaining Food-101 accuracy?
+
+I used the two collections in useractivated’s public Pakistani Dishes Dataset on Kaggle. Each contributed explicitly labeled biryani and haleem photos. I kept the original file paths in the image audit. The Kaggle listing credits the image contents to their original authors. The source ZIP has SHA-256 `f08f512ce64e81b4151c43f7f3a1c12a633de524f8145e0bd019b72cabf20a7c`. Nihari and chapli kebab still need explicitly labeled examples. [Source dataset](https://www.kaggle.com/datasets/useractivated/dataset) · [Image audit](Artifacts/session08_pakistani_extension/public_image_audit.csv)
+
+| Dish | Source photos | Duplicate photos set aside | Train | Validation | Test |
+|---|---:|---:|---:|---:|---:|
+| Biryani | 865 | 67 | 558 | 120 | 120 |
+| Haleem | 865 | 63 | 562 | 120 | 120 |
+
+I grouped likely copies by perceptual hash, including rotated and reflected versions, and kept one photo per group. I checked decoded pixels against the Food-101 manifest and found no exact overlap. The source lacks meal and restaurant IDs. Different shots of one meal or differently cropped copies could still cross splits, so this test measures recognition within the public collection. [Notebook](08_Pakistani_Dish_Extension.ipynb)
+
+I copied the selected Session 06 MobileNetV3-Large and trained two additional output rows on its frozen image features. During training I mixed the 1,120 new training photos with 20 original training photos from each of the 101 dishes. This technique, called replay, teaches the new outputs to give low scores to familiar dishes. Partial fine-tuning could adapt the features to finer differences, but it would also change the features used by all 101 original outputs. I selected an epoch using the average of Food-101 validation Top-1 and mean recall on the two new validation classes, giving each task equal weight.
+
+Epoch 7 of 8 had the highest selection score. All 103 labels competed for every prediction. The held-out biryani and haleem photos came from the same public archive as the training photos. On these 240 examples, Top-1 was **99.17%** and Top-5 was **100%**. Both errors were biryani photos predicted as haleem. [Held-out predictions](Artifacts/session08_pakistani_extension/local_test_predictions.csv)
+
+| Evaluation split | Images | Model | Top-1 | Top-5 |
+|---|---:|---|---:|---:|
+| Original Food-101 validation | 10,100 | 101 labels, rerun on CPU | 68.80% | — |
+| Same original validation | 10,100 | 103 labels | 68.45% | 88.37% |
+| Biryani test | 120 | 103 labels | 98.33% | 100% |
+| Haleem test | 120 | 103 labels | 100% | 100% |
+
+The two added scores displaced 36 correct Food-101 predictions, including six paella and five ramen photos. The original 101 output rows and the backbone matched the base checkpoint exactly. Accuracy still fell because a new score can rank ahead of every original score. Across all 10,340 validation photos and all 103 labels, Top-1 was 69.15% and macro F1 was 0.6882. I used the original validation split for this paired comparison and kept the Session 07 official test result tied to its original model. [Paired validation predictions](Artifacts/session08_pakistani_extension/original_validation_predictions.csv) · [Evaluation record](Artifacts/session08_pakistani_extension/evaluation.json)
+
+I reloaded the 16.70 MiB checkpoint and reproduced a saved prediction from its source JPEG. On one laptop CPU thread, FP32 PyTorch inference on a prepared 224 × 224 input took 25.35 ms median and 31.46 ms p95 across 100 calls after 10 warm-ups. The Session 07 timing used ONNX Runtime, so these timings cover different inference engines. Photos from independent kitchens would provide a separate check before deploying the extension. [Checkpoint](Artifacts/session08_pakistani_extension/best.pt)
