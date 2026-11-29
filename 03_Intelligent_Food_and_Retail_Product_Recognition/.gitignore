@@ -5,3 +5,6 @@ Dataset/
 !Artifacts/session05_full_finetuning/validation_predictions.csv
 !Artifacts/session06_mobile_candidates/validation_predictions.csv
 !Artifacts/session07_deployment/test_predictions.csv
+!Artifacts/session08_pakistani_extension/public_image_audit.csv
+!Artifacts/session08_pakistani_extension/local_test_predictions.csv
+!Artifacts/session08_pakistani_extension/original_validation_predictions.csv

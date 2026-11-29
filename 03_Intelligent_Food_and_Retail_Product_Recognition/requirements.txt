@@ -8,3 +8,5 @@ ipykernel
 jupyterlab
 onnx==1.23.2
 onnxruntime==1.32.0
+scipy==1.17.1
+requests==2.34.2
