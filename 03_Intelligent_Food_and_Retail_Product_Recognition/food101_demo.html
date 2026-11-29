@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food-101 · Dish recognition</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ed;color:#222f26;font:1rem/1.55 "DM Sans",system-ui,sans-serif}main{max-width:42rem;margin:auto;padding:clamp(1rem,5vw,3.5rem)}
+h1{font:normal clamp(2.4rem,8vw,4.2rem)/1.05 Georgia,serif;letter-spacing:-.035em;margin:.7em 0 .3em}
+h2{font-size:1.25rem}section{border-top:1px solid #bbb9ad;margin-top:1.8rem;padding-top:1rem}
+input{max-width:100%;font:inherit}input::file-selector-button{background:#26533c;color:white;border:0;padding:.85rem 1.1rem;border-radius:.4rem;font:inherit;cursor:pointer}label{display:block;font-weight:650;margin:.5em 0}img{width:100%;max-height:20rem;object-fit:contain;background:#e8e5dd;border-radius:.5rem}li{padding:.45rem .3rem;border-bottom:1px solid #d4d4c9;text-transform:capitalize}b{float:right;font-variant-numeric:tabular-nums}:focus-visible{outline:3px solid #7e421d;outline-offset:3px}
+</style><main><h1>What’s on the plate?</h1><p>Choose a photo of one dish to see its five closest Food-101 matches.</p>
+<section><label for="photo">Dish photo</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><p id="status" role="status"></p><img id="preview" hidden alt="Your selected dish"></section>
+<section id="results" hidden><h2>Top five matches</h2><ol></ol><p>Scores show the model’s preference among 101 dishes. A dish outside that set can still receive a high score.</p></section></main>
+<script>
+const photo=document.querySelector('#photo'),statusText=document.querySelector('#status'),preview=document.querySelector('#preview'),results=document.querySelector('#results'),list=results.querySelector('ol');
+let previous,request=0;
+photo.onchange=async()=>{
+ const current=++request,file=photo.files[0];results.hidden=true;preview.hidden=true;statusText.textContent='';
+ if(previous)URL.revokeObjectURL(previous);
+ if(!file)return;
+ if(file.size>12*1024**2){statusText.textContent='Choose a photo under 12 MiB.';return;}
+ preview.src=previous=URL.createObjectURL(file);preview.hidden=false;statusText.textContent='Checking your photo…';
+ try{
+  const response=await fetch('/predict',{method:'POST',body:file});
+  if(!response.ok)throw Error(response.status===413?'Choose a smaller photo.':'Choose a readable JPEG, PNG or WebP photo.');
+  const matches=await response.json();if(current!==request)return;
+  list.replaceChildren(...matches.map(({dish,score})=>{const li=document.createElement('li'),value=document.createElement('b');value.textContent=(100*score).toFixed(1)+'%';li.append(dish,value);return li;}));
+  results.hidden=false;statusText.textContent='Five matches ready.';
+ }catch(err){if(current===request)statusText.textContent=err.message;}
+};</script></html>
+

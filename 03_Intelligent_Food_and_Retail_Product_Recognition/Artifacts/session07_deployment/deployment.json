@@ -1,0 +1,8 @@
+{
+  "model": "mobilenet_v3_large",
+  "checkpoint_sha256": "1a6d95e4e7a87937febb2e87c90a04fd7b3ac61236ed2bb6ad2f2f434104f92e",
+  "onnx_sha256": "82785b82128f67424b27323a8fcd981a5a8ca81fb8fc6da6d321cb3deb260e67",
+  "labels_sha256": "afb179e789886c68ec02db5d0a14b900bd2f98603acb6862f758926b58e0a654",
+  "preprocessing": "RGB, bilinear shortest edge 256, center crop 224, ImageNet mean/std, NCHW FP32",
+  "manifest_sha256": "86555fa81dd85aebd59d725ab89148a8a7596430889094e4566f917fe6f451fc"
+}
