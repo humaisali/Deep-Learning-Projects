@@ -1,0 +1,241 @@
+member,dish,class_id,group,rank_1,rank_2,rank_3,rank_4,rank_5
+dataset/dataset/biryani/biryani109.jpg,biryani,101,10,101,102,62,44,71
+dataset/dataset/biryani/biryani19.jpg,biryani,101,23,101,71,7,44,90
+dataset/dataset/biryani/biryani25.jpg,biryani,101,30,101,44,102,96,71
+dataset/dataset/biryani/biryani26.jpg,biryani,101,31,101,102,71,35,44
+dataset/dataset/biryani/biryani3.jpg,biryani,101,34,101,44,102,56,90
+dataset/dataset/biryani/biryani38.jpg,biryani,101,42,101,62,44,47,84
+dataset/dataset/biryani/biryani48.jpg,biryani,101,52,101,44,7,102,96
+dataset/dataset/biryani/biryani54.jpg,biryani,101,58,101,70,44,18,71
+dataset/dataset/biryani/biryani64.jpg,biryani,101,67,101,70,44,71,90
+dataset/dataset/biryani/biryani68.jpg,biryani,101,70,101,102,44,14,62
+dataset/dataset/biryani/biryani69.jpg,biryani,101,71,101,102,90,70,71
+dataset/dataset/biryani/biryani74.jpg,biryani,101,75,101,102,70,71,44
+dataset/dataset/biryani/biryani81.jpg,biryani,101,82,101,44,70,90,84
+dataset/dataset/biryani/biryani88.jpg,biryani,101,88,101,102,76,44,71
+dataset/dataset/biryani/biryani89.jpg,biryani,101,89,101,70,97,71,81
+dataset/dataset/biryani/biryani9.jpg,biryani,101,90,101,102,71,7,70
+dataset/dataset/biryani/biryani99.jpg,biryani,101,99,101,70,44,90,97
+dataset/dataset/haleem/haleem107.jpg,haleem,102,110,102,89,81,75,101
+dataset/dataset/haleem/haleem2.jpg,haleem,102,124,102,35,60,18,41
+dataset/dataset/haleem/haleem28.jpg,haleem,102,131,102,101,96,57,18
+dataset/dataset/haleem/haleem29.jpg,haleem,102,132,102,18,81,101,64
+dataset/dataset/haleem/haleem31.jpg,haleem,102,134,102,35,101,71,7
+dataset/dataset/haleem/haleem38.jpg,haleem,102,140,102,101,96,93,90
+dataset/dataset/haleem/haleem48.jpg,haleem,102,150,102,75,54,81,35
+dataset/dataset/haleem/haleem54.jpg,haleem,102,156,102,35,101,57,24
+dataset/dataset/haleem/haleem67.jpg,haleem,102,169,102,101,35,96,97
+dataset/dataset/haleem/haleem72.jpg,haleem,102,174,102,75,18,74,71
+dataset/dataset/haleem/haleem73.jpg,haleem,102,175,102,18,101,89,81
+dataset/dataset/haleem/haleem74.jpg,haleem,102,176,102,35,54,81,7
+dataset/dataset/haleem/haleem79.jpg,haleem,102,181,102,101,88,90,81
+dataset/dataset/haleem/haleem85.jpg,haleem,102,187,102,101,18,71,96
+dataset/dataset/haleem/haleem87.jpg,haleem,102,189,102,75,35,41,81
+dataset/dataset/haleem/haleem9.jpg,haleem,102,191,102,101,18,96,64
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (10).jpg,biryani,101,201,101,102,89,71,96
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (109).jpg,biryani,101,211,101,102,90,71,59
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (11).jpg,biryani,101,212,101,102,71,7,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (120).jpg,biryani,101,224,101,102,71,35,67
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (121).jpg,biryani,101,225,101,102,90,7,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (130).jpg,biryani,101,235,101,102,71,76,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (147).jpg,biryani,101,253,101,102,76,59,46
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (149).jpg,biryani,101,255,101,102,76,97,57
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (166).jpg,biryani,101,274,101,102,62,35,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (178).jpg,biryani,101,287,101,102,90,62,59
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (183).jpg,biryani,101,293,101,102,19,96,25
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (2).jpg,biryani,101,311,101,102,62,67,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (204).jpg,biryani,101,317,101,102,65,71,35
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (205).jpg,biryani,101,318,101,102,65,35,9
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (21).jpg,biryani,101,323,101,102,71,7,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (213).jpg,biryani,101,327,101,102,44,71,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (214).jpg,biryani,101,328,102,101,44,71,89
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (22).jpg,biryani,101,334,101,102,71,44,51
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (234).jpg,biryani,101,350,101,102,96,56,76
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (238).jpg,biryani,101,354,101,102,67,46,66
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (246).jpg,biryani,101,363,101,102,71,7,35
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (251).jpg,biryani,101,369,101,102,67,71,2
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (261).jpg,biryani,101,380,101,102,71,44,57
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (266).jpg,biryani,101,385,101,102,44,62,57
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (275).jpg,biryani,101,395,101,102,11,2,46
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (280).jpg,biryani,101,401,101,102,71,7,35
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (285).jpg,biryani,101,406,101,102,76,62,89
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (292).jpg,biryani,101,414,101,102,35,76,57
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (305).jpg,biryani,101,429,101,102,71,7,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (320).jpg,biryani,101,446,101,90,102,57,59
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (325).jpg,biryani,101,451,101,102,35,67,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (330).jpg,biryani,101,457,101,102,71,62,59
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (333).jpg,biryani,101,460,101,102,71,67,76
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (342).jpg,biryani,101,470,101,102,44,90,95
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (348).jpg,biryani,101,476,101,102,71,35,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (352).jpg,biryani,101,481,101,102,90,70,91
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (355).jpg,biryani,101,484,101,102,71,44,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (356).jpg,biryani,101,485,101,102,62,35,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (36).jpg,biryani,101,489,101,102,76,46,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (361).jpg,biryani,101,491,101,71,102,7,66
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (362).jpg,biryani,101,492,101,71,102,7,66
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (372).jpg,biryani,101,503,101,102,62,71,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (378).jpg,biryani,101,509,101,102,7,96,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (388).jpg,biryani,101,520,101,102,90,70,91
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (39).jpg,biryani,101,522,101,102,62,44,59
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (393).jpg,biryani,101,526,101,102,97,70,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (414).jpg,biryani,101,550,101,102,71,44,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (415).jpg,biryani,101,551,101,102,62,90,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (417).jpg,biryani,101,553,101,102,62,90,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (421).jpg,biryani,101,558,101,102,71,90,70
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (426).jpg,biryani,101,563,101,102,66,44,67
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (44).jpg,biryani,101,578,101,102,66,97,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (45).jpg,biryani,101,589,101,102,97,66,70
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (474).jpg,biryani,101,616,101,102,67,42,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (48).jpg,biryani,101,622,101,102,59,19,9
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (483).jpg,biryani,101,626,101,102,51,44,67
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (502).jpg,biryani,101,648,101,102,71,67,7
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (506).jpg,biryani,101,652,101,102,71,66,7
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (512).jpg,biryani,101,659,101,102,44,7,70
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (516).jpg,biryani,101,663,101,102,70,71,7
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (517).jpg,biryani,101,664,101,102,96,70,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (52).jpg,biryani,101,667,101,102,70,90,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (523).jpg,biryani,101,671,101,102,76,89,18
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (524).jpg,biryani,101,672,101,102,96,18,89
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (537).jpg,biryani,101,686,101,102,41,62,35
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (562).jpg,biryani,101,714,101,102,71,7,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (564).jpg,biryani,101,716,101,102,71,7,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (571).jpg,biryani,101,724,101,102,71,62,67
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (588).jpg,biryani,101,742,101,102,2,70,66
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (590).jpg,biryani,101,745,101,102,90,7,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (591).jpg,biryani,101,746,101,102,90,44,70
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (6).jpg,biryani,101,755,101,102,96,47,89
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (602).jpg,biryani,101,759,101,102,90,44,70
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (604).jpg,biryani,101,761,101,102,44,90,91
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (614).jpg,biryani,101,772,101,102,70,44,91
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (615).jpg,biryani,101,773,101,102,67,46,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (620).jpg,biryani,101,779,101,102,80,96,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (627).jpg,biryani,101,786,101,102,71,76,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (629).jpg,biryani,101,788,102,101,76,71,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (631).jpg,biryani,101,791,101,102,44,96,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (636).jpg,biryani,101,796,101,102,7,71,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (643).jpg,biryani,101,804,101,102,76,71,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (648).jpg,biryani,101,809,101,102,67,71,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (656).jpg,biryani,101,818,101,102,71,66,96
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (657).jpg,biryani,101,819,101,102,71,7,66
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (667).jpg,biryani,101,830,101,102,71,44,67
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (689).jpg,biryani,101,854,101,44,102,70,7
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (699).jpg,biryani,101,865,101,102,90,80,2
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (708).jpg,biryani,101,876,101,102,71,44,62
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (712).jpg,biryani,101,881,101,102,44,90,76
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (713).jpg,biryani,101,882,101,102,44,76,96
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (715).jpg,biryani,101,884,101,102,35,7,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (731).jpg,biryani,101,902,101,71,102,7,67
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (736).jpg,biryani,101,907,101,102,62,44,41
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (74).jpg,biryani,101,911,101,102,97,11,44
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (746).jpg,biryani,101,918,101,44,90,102,70
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (756).jpg,biryani,101,929,101,102,7,97,90
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (79).jpg,biryani,101,942,101,102,66,76,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (82).jpg,biryani,101,946,101,102,76,44,71
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (87).jpg,biryani,101,951,101,102,7,44,67
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (88).jpg,biryani,101,952,101,44,102,67,26
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (95).jpg,biryani,101,960,101,102,62,90,67
+pakistani_dishes_dataset_2/food_dataset_2/Biryani/biryani (96).jpg,biryani,101,961,101,102,59,62,90
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (10).jpg,haleem,102,966,102,101,70,80,96
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (101).jpg,haleem,102,968,102,101,35,7,54
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (111).jpg,haleem,102,979,102,101,57,71,51
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (112).jpg,haleem,102,980,102,64,101,60,51
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (123).jpg,haleem,102,992,102,101,90,70,71
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (124).jpg,haleem,102,993,102,101,89,35,47
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (134).jpg,haleem,102,1004,102,101,9,67,7
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (15).jpg,haleem,102,1021,102,101,96,75,92
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (151).jpg,haleem,102,1023,102,101,96,57,18
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (169).jpg,haleem,102,1042,102,41,64,39,24
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (184).jpg,haleem,102,1059,102,101,76,10,30
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (19).jpg,haleem,102,1065,102,101,82,90,70
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (206).jpg,haleem,102,1084,102,101,90,59,96
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (21).jpg,haleem,102,1088,102,101,57,35,41
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (212).jpg,haleem,102,1091,102,18,57,27,60
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (220).jpg,haleem,102,1100,102,101,71,65,2
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (222).jpg,haleem,102,1102,102,101,18,89,35
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (223).jpg,haleem,102,1103,102,101,71,35,26
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (225).jpg,haleem,102,1105,102,101,35,89,41
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (226).jpg,haleem,102,1106,102,101,18,54,81
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (233).jpg,haleem,102,1114,102,101,96,35,95
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (242).jpg,haleem,102,1124,102,101,35,4,65
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (246).jpg,haleem,102,1128,102,101,35,4,65
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (25).jpg,haleem,102,1132,102,75,101,59,41
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (263).jpg,haleem,102,1147,102,101,7,57,18
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (271).jpg,haleem,102,1156,102,101,90,96,35
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (279).jpg,haleem,102,1164,102,101,96,75,18
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (289).jpg,haleem,102,1175,102,101,57,35,90
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (306).jpg,haleem,102,1195,102,101,7,71,44
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (310).jpg,haleem,102,1200,102,81,35,101,18
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (311).jpg,haleem,102,1201,102,81,71,18,89
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (322).jpg,haleem,102,1213,102,101,4,14,26
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (327).jpg,haleem,102,1218,102,101,67,96,80
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (333).jpg,haleem,102,1225,102,101,71,65,25
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (336).jpg,haleem,102,1228,102,101,71,11,25
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (337).jpg,haleem,102,1229,102,101,71,4,25
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (338).jpg,haleem,102,1230,102,101,44,45,15
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (340).jpg,haleem,102,1233,102,101,84,45,44
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (350).jpg,haleem,102,1244,102,101,96,25,88
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (354).jpg,haleem,102,1248,102,101,90,66,96
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (358).jpg,haleem,102,1252,102,101,57,7,35
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (374).jpg,haleem,102,1270,102,101,96,57,70
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (375).jpg,haleem,102,1271,102,101,88,7,70
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (386).jpg,haleem,102,1283,102,101,96,11,75
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (399).jpg,haleem,102,1297,102,101,46,67,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (4).jpg,haleem,102,1298,102,96,101,18,70
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (40).jpg,haleem,102,1299,102,99,101,60,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (402).jpg,haleem,102,1302,102,35,57,60,18
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (409).jpg,haleem,102,1309,102,4,90,80,96
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (425).jpg,haleem,102,1327,102,101,3,11,51
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (426).jpg,haleem,102,1328,102,101,11,57,66
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (429).jpg,haleem,102,1331,102,101,90,76,96
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (431).jpg,haleem,102,1334,102,101,75,96,70
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (437).jpg,haleem,102,1340,102,97,81,101,64
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (455).jpg,haleem,102,1360,102,101,57,96,19
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (463).jpg,haleem,102,1369,102,101,57,67,30
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (468).jpg,haleem,102,1374,102,101,56,96,67
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (481).jpg,haleem,102,1389,102,101,96,90,75
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (486).jpg,haleem,102,1394,102,101,57,18,96
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (491).jpg,haleem,102,1400,102,101,35,82,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (508).jpg,haleem,102,1419,102,101,96,35,65
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (509).jpg,haleem,102,1420,102,101,7,81,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (516).jpg,haleem,102,1428,102,101,62,44,24
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (518).jpg,haleem,102,1430,102,101,62,44,7
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (522).jpg,haleem,102,1435,102,101,57,51,67
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (523).jpg,haleem,102,1436,102,101,67,57,62
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (524).jpg,haleem,102,1437,102,101,62,57,76
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (53).jpg,haleem,102,1443,102,101,18,96,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (540).jpg,haleem,102,1455,102,101,35,92,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (552).jpg,haleem,102,1468,102,101,57,59,90
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (560).jpg,haleem,102,1477,102,101,96,75,90
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (585).jpg,haleem,102,1504,102,101,35,71,51
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (59).jpg,haleem,102,1509,102,101,35,65,51
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (590).jpg,haleem,102,1510,102,101,89,71,43
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (591).jpg,haleem,102,1511,102,101,89,71,62
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (597).jpg,haleem,102,1517,102,101,35,89,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (60).jpg,haleem,102,1521,102,101,35,69,7
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (604).jpg,haleem,102,1526,102,101,35,15,66
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (623).jpg,haleem,102,1547,102,101,96,18,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (624).jpg,haleem,102,1548,102,101,57,96,18
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (630).jpg,haleem,102,1555,102,101,96,51,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (633).jpg,haleem,102,1558,102,101,96,35,30
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (645).jpg,haleem,102,1571,102,101,57,96,9
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (65).jpg,haleem,102,1576,102,24,60,18,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (658).jpg,haleem,102,1585,102,101,57,96,11
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (66).jpg,haleem,102,1587,102,101,64,60,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (660).jpg,haleem,102,1588,102,101,71,57,4
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (684).jpg,haleem,102,1614,102,101,96,70,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (691).jpg,haleem,102,1622,102,101,57,71,18
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (696).jpg,haleem,102,1627,102,101,65,35,69
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (700).jpg,haleem,102,1633,102,101,7,69,65
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (713).jpg,haleem,102,1647,102,101,75,35,96
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (714).jpg,haleem,102,1648,102,101,75,96,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (729).jpg,haleem,102,1664,102,35,101,82,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (731).jpg,haleem,102,1667,102,101,57,96,9
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (740).jpg,haleem,102,1677,102,101,62,90,44
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (742).jpg,haleem,102,1679,102,101,91,70,90
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (747).jpg,haleem,102,1684,102,101,96,75,90
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (756).jpg,haleem,102,1694,102,35,57,4,39
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (79).jpg,haleem,102,1707,102,101,84,44,36
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (82).jpg,haleem,102,1711,102,101,44,84,57
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (87).jpg,haleem,102,1716,102,18,101,64,60
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (95).jpg,haleem,102,1725,102,101,18,57,71
+pakistani_dishes_dataset_2/food_dataset_2/Haleem/haleem (96).jpg,haleem,102,1726,102,101,18,57,71

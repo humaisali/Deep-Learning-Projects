@@ -1,0 +1,202 @@
+{
+  "source": "https://www.kaggle.com/api/v1/datasets/download/useractivated/dataset",
+  "archive_sha256": "f08f512ce64e81b4151c43f7f3a1c12a633de524f8145e0bd019b72cabf20a7c",
+  "classes": [
+    "apple_pie",
+    "baby_back_ribs",
+    "baklava",
+    "beef_carpaccio",
+    "beef_tartare",
+    "beet_salad",
+    "beignets",
+    "bibimbap",
+    "bread_pudding",
+    "breakfast_burrito",
+    "bruschetta",
+    "caesar_salad",
+    "cannoli",
+    "caprese_salad",
+    "carrot_cake",
+    "ceviche",
+    "cheese_plate",
+    "cheesecake",
+    "chicken_curry",
+    "chicken_quesadilla",
+    "chicken_wings",
+    "chocolate_cake",
+    "chocolate_mousse",
+    "churros",
+    "clam_chowder",
+    "club_sandwich",
+    "crab_cakes",
+    "creme_brulee",
+    "croque_madame",
+    "cup_cakes",
+    "deviled_eggs",
+    "donuts",
+    "dumplings",
+    "edamame",
+    "eggs_benedict",
+    "escargots",
+    "falafel",
+    "filet_mignon",
+    "fish_and_chips",
+    "foie_gras",
+    "french_fries",
+    "french_onion_soup",
+    "french_toast",
+    "fried_calamari",
+    "fried_rice",
+    "frozen_yogurt",
+    "garlic_bread",
+    "gnocchi",
+    "greek_salad",
+    "grilled_cheese_sandwich",
+    "grilled_salmon",
+    "guacamole",
+    "gyoza",
+    "hamburger",
+    "hot_and_sour_soup",
+    "hot_dog",
+    "huevos_rancheros",
+    "hummus",
+    "ice_cream",
+    "lasagna",
+    "lobster_bisque",
+    "lobster_roll_sandwich",
+    "macaroni_and_cheese",
+    "macarons",
+    "miso_soup",
+    "mussels",
+    "nachos",
+    "omelette",
+    "onion_rings",
+    "oysters",
+    "pad_thai",
+    "paella",
+    "pancakes",
+    "panna_cotta",
+    "peking_duck",
+    "pho",
+    "pizza",
+    "pork_chop",
+    "poutine",
+    "prime_rib",
+    "pulled_pork_sandwich",
+    "ramen",
+    "ravioli",
+    "red_velvet_cake",
+    "risotto",
+    "samosa",
+    "sashimi",
+    "scallops",
+    "seaweed_salad",
+    "shrimp_and_grits",
+    "spaghetti_bolognese",
+    "spaghetti_carbonara",
+    "spring_rolls",
+    "steak",
+    "strawberry_shortcake",
+    "sushi",
+    "tacos",
+    "takoyaki",
+    "tiramisu",
+    "tuna_tartare",
+    "waffles",
+    "biryani",
+    "haleem"
+  ],
+  "selected_epoch": 7,
+  "history": [
+    {
+      "epoch": 1,
+      "original_top1": 0.679405927658081,
+      "local_mean_recall": 0.9750000238418579
+    },
+    {
+      "epoch": 2,
+      "original_top1": 0.684257447719574,
+      "local_mean_recall": 0.9749999940395355
+    },
+    {
+      "epoch": 3,
+      "original_top1": 0.6838613748550415,
+      "local_mean_recall": 0.9749999940395355
+    },
+    {
+      "epoch": 4,
+      "original_top1": 0.6844554543495178,
+      "local_mean_recall": 0.9791666567325592
+    },
+    {
+      "epoch": 5,
+      "original_top1": 0.6838613748550415,
+      "local_mean_recall": 0.9833333492279053
+    },
+    {
+      "epoch": 6,
+      "original_top1": 0.6844554543495178,
+      "local_mean_recall": 0.9833333492279053
+    },
+    {
+      "epoch": 7,
+      "original_top1": 0.6844554543495178,
+      "local_mean_recall": 0.987500011920929
+    },
+    {
+      "epoch": 8,
+      "original_top1": 0.6845544576644897,
+      "local_mean_recall": 0.9791666567325592
+    }
+  ],
+  "split_counts": {
+    "biryani": {
+      "duplicate": 67,
+      "test": 120,
+      "train": 558,
+      "validation": 120
+    },
+    "haleem": {
+      "duplicate": 63,
+      "test": 120,
+      "train": 562,
+      "validation": 120
+    }
+  },
+  "replay_count": 2020,
+  "original_validation_count": 10100,
+  "original_baseline_top1": 0.688019801980198,
+  "original_extended_top1": 0.6844554455445545,
+  "original_extended_top5": 0.8836633663366337,
+  "displaced": 36,
+  "local_test_count": 240,
+  "local_test_by_dish": {
+    "biryani": {
+      "correct": 118,
+      "total": 120
+    },
+    "haleem": {
+      "correct": 120,
+      "total": 120
+    }
+  },
+  "local_test_top1": 0.9916666666666667,
+  "local_test_top5": 1.0,
+  "device": "cpu",
+  "torch": "2.13.0+cpu",
+  "combined_validation": {
+    "count": 10340,
+    "top1": 0.6914893617021277,
+    "macro_f1": 0.6881524480864022
+  },
+  "checkpoint_mib": 16.704487800598145,
+  "cpu_benchmark": {
+    "runtime": "PyTorch FP32",
+    "batch": 1,
+    "threads": 1,
+    "warmups": 10,
+    "repeats": 100,
+    "median_ms": 25.347900002088863,
+    "p95_ms": 31.460889992013108
+  }
+}
