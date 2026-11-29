@@ -80,3 +80,9 @@ I selected **MobileNetV3-Large** for the demo. It had the highest validation mac
 | EfficientNet-B0 | 66.54% | 87.72% | 0.6620 | 16.60 | 30.23 | 46.58 |
 
 The scores cover all 10,100 validation photos. Latency measures one prepared image on one Colab CPU thread. [Executed notebook](06_Compare_Mobile_Candidates.ipynb) · [Selected weights](Artifacts/session06_mobile_candidates/mobilenet_v3_large/best.pt) · [Measured export](Artifacts/session06_mobile_candidates/mobilenet_v3_large_fp32.ts) · [Session report](PROJECT_REPORT.md)
+
+## Session 07 · Try the food recognizer
+
+I exported the selected MobileNetV3-Large to ONNX and scored the locked classifier once on all 25,250 official Food-101 test photos. It reached **72.95% Top-1, 92.10% Top-5 and 0.7269 macro F1**. The FP32 model is 16.51 MiB. [Executed notebook](07_Export_Evaluate_and_Demo.ipynb) · [Test results](Artifacts/session07_deployment/test_results.json) · [ONNX model](Artifacts/session07_deployment/food101.onnx)
+
+From this project directory, install the demo dependencies with `python -m pip install numpy pillow onnxruntime`, then run `python food101_demo.py`. Open `http://127.0.0.1:7860` on the same computer and choose a photo of a single dish. To try the responsive interface on a phone on your trusted Wi-Fi, start the server with `--host 0.0.0.0` and open the laptop's LAN address on port 7860. The laptop performs inference. In Colab the optional last cell accepts a photo upload. [Demo server](food101_demo.py) · [Shared preprocessing and inference](food101_inference.py)
