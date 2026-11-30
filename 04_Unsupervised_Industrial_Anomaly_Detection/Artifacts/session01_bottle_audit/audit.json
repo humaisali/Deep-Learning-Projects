@@ -1,0 +1,75 @@
+{
+  "category": "bottle",
+  "seed": 404,
+  "photos": 292,
+  "masks": 63,
+  "split_counts": {
+    "fit": 146,
+    "validation": 31,
+    "calibration": 32,
+    "test": 83
+  },
+  "exact_duplicate_groups": 0,
+  "manifest_sha256": "c58e1484bcb42e037925d43a07c046523712866f50ad3bcf6ff7822c18f3be3c",
+  "trace": {
+    "path": "train/good/000.png",
+    "shape": [
+      3,
+      64,
+      64
+    ],
+    "dtype": "torch.float32",
+    "center_rgb_8bit": [
+      40,
+      40,
+      51
+    ],
+    "center_rgb_scaled": [
+      0.1568627506494522,
+      0.1568627506494522,
+      0.20000000298023224
+    ]
+  },
+  "device": "cpu",
+  "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "torch_version": "2.13.0+cpu",
+  "threads": 4,
+  "timings": [
+    {
+      "size": 64,
+      "batch_size": 8,
+      "warmup_batches": 2,
+      "timed_batches": 6,
+      "batch_seconds": [
+        0.17415740000024016,
+        0.16735960000005434,
+        0.21774899999991248,
+        0.17958520000001954,
+        0.17897119999997813,
+        0.17373440000028495
+      ],
+      "images_per_second": 43.9738912349577,
+      "median_batch_seconds": 0.17656430000010914,
+      "sampled_process_rss_mib": 389.796875,
+      "projected_fit_epoch_seconds": 3.3201519333348224
+    },
+    {
+      "size": 128,
+      "batch_size": 8,
+      "warmup_batches": 2,
+      "timed_batches": 6,
+      "batch_seconds": [
+        0.19752800000014759,
+        0.18386650000002192,
+        0.18536820000008447,
+        0.18582560000004378,
+        0.189306299999771,
+        0.21004489999995712
+      ],
+      "images_per_second": 41.668855004971114,
+      "median_batch_seconds": 0.1875659499999074,
+      "sampled_process_rss_mib": 405.4453125,
+      "projected_fit_epoch_seconds": 3.5038159791667454
+    }
+  ]
+}
