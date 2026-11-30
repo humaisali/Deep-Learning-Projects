@@ -20,12 +20,21 @@ I trained a dense autoencoder on the 146 fitting bottles. Its decoder starts wit
 
 Look at the bottom row. The fixed mean misses much of the rim of bottle `195.png`. Its own code recovers much of that outline, although some rim highlights still give a visible error on this good part. [Session report](PROJECT_REPORT.md) · [Learning curves](Artifacts/session02_dense_autoencoder/learning_curves.png) · [Selected checkpoint](Artifacts/session02_dense_autoencoder/best.pt)
 
+## Session 03 · Reconstructing the rim with convolutions
+
+I compared the dense and convolutional models using the same 64 × 64 inputs, 64 latent values and 400 updates. The dense model had lower reconstruction error on all 31 good validation bottles. Mean squared error was **0.000170** for dense and **0.000822** for convolutional. The convolutional model used **10,711 trainable parameters**, about 1/148 as many as the dense model. [Executed notebook](03_Convolutional_Autoencoder.ipynb) · [Learning curves](Artifacts/session03_convolutional_autoencoder/learning_curves.png)
+
+![The three Session 02 bottles with convolutional reconstructions and paired error maps at 64- and 128-pixel target resolutions.](Artifacts/session03_convolutional_autoencoder/paired_reconstructions.png)
+
+On a common 128 × 128 target, training the convolutional model at 128 reduced mean error by **26.99%** compared with enlarging its 64-pixel reconstruction. It helped 29 of 31 bottles. Bottle `195.png` in the bottom row was one of the two exceptions. Its good rim still produces a strong residual. [Paired scores](Artifacts/session03_convolutional_autoencoder/validation_predictions.csv) · [Session report](PROJECT_REPORT.md)
+
 ## Run the notebooks locally
 
 1. Create a Python environment in this folder. The recorded run used Python 3.14 on Windows with CPU PyTorch. Install the dependencies with `python -m pip install -r requirements.txt`.
 2. Place the original MVTec AD bottle folders under `Dataset/bottle/{train,test,ground_truth}`. Alternatively run `python prepare_bottle.py` to fetch this category from the pinned public mirror. It checks each PNG against the mirror’s SHA-256 and reuses verified files. [Official dataset](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · [Mirror revision](https://huggingface.co/datasets/foersben/mvtec-ad/tree/c75b39616f84db43677bcc8228caaafaf5096d7f/bottle)
 3. Run `python -m jupyterlab` from the project directory and select the project environment. Run all cells in the Session 01 notebook to regenerate the manifest, figure and timing report. The CSV paths are relative to `Dataset/bottle`. Wall-clock and memory measurements depend on the machine.
 4. Run all cells in `02_Dense_Autoencoder.ipynb` with the frozen Session 01 manifest and audit present. It trains on the CPU and writes the selected weights, curves, validation scores and gallery under `Artifacts/session02_dense_autoencoder/`.
+5. Run all cells in `03_Convolutional_Autoencoder.ipynb` from the same directory. It reads the Session 02 checkpoint, results and per-bottle CSV, verifies the dense scores, and trains both convolutional models using `conv_autoencoder.py`. The notebook writes its own checkpoints and plots under `Artifacts/session03_convolutional_autoencoder/`.
 
 ## Build sequence
 
@@ -40,5 +49,5 @@ Look at the bottom row. The fixed mean misses much of the rim of bottle `195.png
 | 07 | Benchmark locked methods on bottle, carpet and screw using image and pixel AUROC, false-positive rate and defect recall |
 | 08 | Package the inspection workflow and verify that the demo reproduces notebook predictions |
 
-MVTec Software GmbH provides the MVTec Anomaly Detection dataset under CC BY-NC-SA 4.0. The Session 01 figure resizes and crops one of its images. The raw data stays local. [Dataset and citation](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · [License](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+MVTec Software GmbH provides the MVTec Anomaly Detection dataset under CC BY-NC-SA 4.0. The session galleries use resized images, crops, model reconstructions and error maps derived from these photos. The raw data stays local. [Dataset and citation](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · [License](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 

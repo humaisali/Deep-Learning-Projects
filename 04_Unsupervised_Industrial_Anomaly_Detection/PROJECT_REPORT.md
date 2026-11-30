@@ -54,3 +54,22 @@ The gallery shows three bottles selected by the lowest, middle and highest mean-
 
 In Session 03 I’ll start the convolutional comparison at 64 × 64 with the same manifest, fitting mean, reconstruction loss, 64-value bottleneck and update budget. I’ll revisit these three validation photos before changing the resolution.
 
+## Session 03 · How much does the architecture change reconstruction?
+
+I reused the 146 fitting photos, 31 validation photos, fitting-mean reference, 64 latent values, MSE loss, Adam learning rate of 0.001, batch size of 16 and 400 updates from Session 02. I checked the dense checkpoint against every saved validation score. Both new models started at the fitting mean for their own resolution and had the same trainable parameter count and minibatch order. I selected each checkpoint by minimum validation MSE over epochs 0–40. [Executed notebook](03_Convolutional_Autoencoder.ipynb) · [Model definition](conv_autoencoder.py)
+
+At 64 pixels, the three strided layers map a 3 × 64 × 64 image to 8 × 32 × 32, then 16 × 16 × 16, then 24 × 8 × 8. Pooling reduces each feature map to 4 × 4. A pointwise convolution mixes its channels into a 4 × 4 × 4 code. Each group of four channel values belongs to a location on this coarse grid. I enlarge the grid in stages and apply learned filters to reconstruct RGB corrections to the fitting mean. The 128-pixel run uses the same filters by shape and the same code dimensions. Its third strided layer produces 24 × 16 × 16 before pooling. [Tensor shapes and settings](Artifacts/session03_convolutional_autoencoder/results.json)
+
+| Model | Input / scoring target | Validation MSE | Trainable parameters | Selected epoch | 40 epochs on cached images |
+|---|---|---:|---:|---:|---:|
+| Dense, Session 02 | 64 / 64 | 0.00016984 | 1,585,216 | 34 | 5.56 s |
+| Convolutional | 64 / 64 | 0.00082233 | 10,711 | 39 | 15.91 s |
+| Same 64-pixel checkpoint, output enlarged | 64 / 128 | 0.00182015 | 10,711 | 39 | Same run |
+| Convolutional | 128 / 128 | 0.00132885 | 10,711 | 40 | 46.49 s |
+
+**Architecture.** The 64-pixel convolutional model reduced validation MSE by 25.96% from the mean-image baseline of 0.00111073. The dense model reconstructed every validation bottle more accurately under this budget. The convolutional model used approximately 148 times fewer parameters. Its shared filters, coarse spatial code and decoder all differ from the dense model, so the experiment cannot attribute the gap to one design choice. The timing includes fitting updates and end-of-epoch evaluations on four CPU threads. [Training curves](Artifacts/session03_convolutional_autoencoder/learning_curves.png) · [64-pixel checkpoint](Artifacts/session03_convolutional_autoencoder/conv64_best.pt)
+
+**Resolution.** I compared the two convolutional outputs against the same 128 × 128 target, using bilinear interpolation to enlarge the 64-pixel output. The native 128-pixel system reduced aggregate MSE by 26.99%. Its fitting mean also contains higher-resolution detail, so this measures the complete reconstruction system at each resolution. The 128-pixel fitting mean alone scored 0.00162388. The selected 128-pixel checkpoint occurred at the final epoch of the fixed budget. [Per-bottle scores](Artifacts/session03_convolutional_autoencoder/validation_predictions.csv) · [128-pixel checkpoint](Artifacts/session03_convolutional_autoencoder/conv128_best.pt)
+
+**Three familiar bottles.** On the 128-pixel target, native training lowered MSE from 0.001281 to 0.000465 for `168.png` and from 0.001712 to 0.001214 for `006.png`. For `195.png`, it rose from 0.003548 to 0.004125. Both `195.png` and `060.png` had higher errors at the larger resolution. The gallery shows a broad bright band around the lower rim of `195.png` even though the part is good. In Session 04 I’ll keep 128 × 128 fixed, vary the bottleneck channel count, and compare absolute-error and structural-similarity maps on this rim. Calibration and benchmark testing are reserved for later sessions. [Paired reconstructions](Artifacts/session03_convolutional_autoencoder/paired_reconstructions.png)
+
