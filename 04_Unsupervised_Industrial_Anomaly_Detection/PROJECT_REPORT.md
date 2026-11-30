@@ -36,3 +36,21 @@ These are short pilot measurements. The projections exclude validation and check
 
 I’ll start at 64 × 64 and give the dense autoencoder a simple opponent. The baseline will always return the mean of the 146 fitting images. On the same 31 validation images I’ll compare that fixed average with reconstructions produced from a 64-value latent vector. If the network has learned anything specific to an individual bottle, the difference should be visible in the paired outputs. The later 128 × 128 convolutional experiment is feasible on this laptop under the pilot settings. [Executed notebook](01_Explore_MVTec_AD.ipynb)
 
+## Session 02 · What does the 64-value code remember?
+
+The mean of 146 fitting photos gives me a recognizable outline before training. I used that mean as a fixed reference in both methods. The encoder sees the difference between a bottle and the reference. It projects 12,288 RGB values through a dense layer and tanh to 64 numbers. A dense decoder turns the code back into pixel corrections, adds the reference, and clips the result to the original [0, 1] range. With its decoder initialized to zero the network exactly reproduces the baseline at epoch zero. The two dense layers have 1,585,216 trainable parameters. [Executed notebook](02_Dense_Autoencoder.ipynb)
+
+I trained for 40 epochs with Adam, learning rate 0.001, batches of 16 and seed 404. The 400 updates and end-of-epoch evaluations took 5.56 seconds on four CPU threads with images already resized and cached. I selected epoch 34 by the lowest validation MSE. These 31 validation photos contributed to checkpoint selection. The 32 calibration photos and 83 official test photos stayed outside this experiment. [Epoch history and settings](Artifacts/session02_dense_autoencoder/results.json) · [Learning curves](Artifacts/session02_dense_autoencoder/learning_curves.png)
+
+| Reconstruction on the same 31 good validation bottles | Mean squared RGB error |
+|---|---:|
+| Fitting mean for every bottle | 0.00111073 |
+| Decoder with the bottle’s own code | 0.00016984 |
+| Decoder with the preceding bottle’s code in sorted filename order | 0.00207749 |
+
+Each bottle had lower error with its own reconstruction than with the fixed mean. Across the split, MSE fell by 84.71%. The code-swap experiment kept the decoder and all 31 codes fixed. Reassigning the codes raised aggregate error above the mean-image baseline. This shows that the codes preserved information specific to the individual photos. Reloading the saved weights and independently reconstructing the validation set reproduced all three scores for every bottle. [Per-bottle results and donor paths](Artifacts/session02_dense_autoencoder/validation_predictions.csv) · [Selected weights](Artifacts/session02_dense_autoencoder/best.pt)
+
+The gallery shows three bottles selected by the lowest, middle and highest mean-image errors. For `195.png`, the error fell from 0.003890 to 0.000310. The broad bright band around the rim recedes, but several highlights remain. Since this bottle is good, a detector that flags the brightest residual could raise a false alarm here. The images in this session establish reconstruction quality on good bottles. Defect sensitivity requires the later locked benchmark. [Paired reconstructions](Artifacts/session02_dense_autoencoder/paired_reconstructions.png)
+
+In Session 03 I’ll start the convolutional comparison at 64 × 64 with the same manifest, fitting mean, reconstruction loss, 64-value bottleneck and update budget. I’ll revisit these three validation photos before changing the resolution.
+

@@ -12,11 +12,20 @@ I verified **292 photos and 63 masks** and found **zero exact RGB duplicates**. 
 
 At 64 × 64 the thin rings merge. At 128 × 128 they are easier to distinguish, and the small CPU pilot still processed about 42 images per second. I’ll start with the 64-pixel dense baseline, then test the effect of resolution with the convolutional model.
 
-## Run Session 01 locally
+## Session 02 · Reconstructing an individual bottle
+
+I trained a dense autoencoder on the 146 fitting bottles. Its decoder starts with the fitting mean and uses a 64-value code to adjust each pixel. On the 31 good validation bottles, mean squared error fell from **0.001111** for the fixed mean to **0.000170** at epoch 34. Every bottle improved. Reassigning each code to a different bottle raised the error to **0.002077**. [Executed notebook](02_Dense_Autoencoder.ipynb) · [Per-bottle scores](Artifacts/session02_dense_autoencoder/validation_predictions.csv)
+
+![Three validation bottles, their mean-image and dense reconstructions, and the corresponding residuals on one color scale.](Artifacts/session02_dense_autoencoder/paired_reconstructions.png)
+
+Look at the bottom row. The fixed mean misses much of the rim of bottle `195.png`. Its own code recovers much of that outline, although some rim highlights still give a visible error on this good part. [Session report](PROJECT_REPORT.md) · [Learning curves](Artifacts/session02_dense_autoencoder/learning_curves.png) · [Selected checkpoint](Artifacts/session02_dense_autoencoder/best.pt)
+
+## Run the notebooks locally
 
 1. Create a Python environment in this folder. The recorded run used Python 3.14 on Windows with CPU PyTorch. Install the dependencies with `python -m pip install -r requirements.txt`.
 2. Place the original MVTec AD bottle folders under `Dataset/bottle/{train,test,ground_truth}`. Alternatively run `python prepare_bottle.py` to fetch this category from the pinned public mirror. It checks each PNG against the mirror’s SHA-256 and reuses verified files. [Official dataset](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · [Mirror revision](https://huggingface.co/datasets/foersben/mvtec-ad/tree/c75b39616f84db43677bcc8228caaafaf5096d7f/bottle)
-3. Run `python -m jupyterlab` from the project directory, open the notebook, select the project environment, and run all cells. The CSV paths are relative to `Dataset/bottle`. The notebook regenerates the manifest, figure and timing report. Wall-clock and memory measurements depend on the machine.
+3. Run `python -m jupyterlab` from the project directory and select the project environment. Run all cells in the Session 01 notebook to regenerate the manifest, figure and timing report. The CSV paths are relative to `Dataset/bottle`. Wall-clock and memory measurements depend on the machine.
+4. Run all cells in `02_Dense_Autoencoder.ipynb` with the frozen Session 01 manifest and audit present. It trains on the CPU and writes the selected weights, curves, validation scores and gallery under `Artifacts/session02_dense_autoencoder/`.
 
 ## Build sequence
 
