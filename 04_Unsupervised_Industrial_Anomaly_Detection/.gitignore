@@ -1,6 +1,7 @@
 Dataset/
 !Artifacts/session01_bottle_audit/split_manifest.csv
 !Artifacts/session02_dense_autoencoder/validation_predictions.csv
+!Artifacts/session03_convolutional_autoencoder/validation_predictions.csv
 .venv/
 .ipynb_checkpoints/
 __pycache__/
