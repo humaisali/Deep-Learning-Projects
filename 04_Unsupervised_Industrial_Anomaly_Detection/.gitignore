@@ -1,0 +1,6 @@
+Dataset/
+!Artifacts/session01_bottle_audit/split_manifest.csv
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+

@@ -1,0 +1,2 @@
+# Keep the exact CSV bytes fingerprinted by the Session 01 audit.
+Artifacts/session01_bottle_audit/split_manifest.csv -text
