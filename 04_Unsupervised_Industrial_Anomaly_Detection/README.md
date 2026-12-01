@@ -28,6 +28,14 @@ I compared the dense and convolutional models using the same 64 × 64 inputs, 64
 
 On a common 128 × 128 target, training the convolutional model at 128 reduced mean error by **26.99%** compared with enlarging its 64-pixel reconstruction. It helped 29 of 31 bottles. Bottle `195.png` in the bottom row was one of the two exceptions. Its good rim still produces a strong residual. [Paired scores](Artifacts/session03_convolutional_autoencoder/validation_predictions.csv) · [Session report](PROJECT_REPORT.md)
 
+## Session 04 · How much should the bottleneck remember?
+
+I compared 16, 64 and 256 latent values at 128 × 128. The original 64-value checkpoint had the lowest mean squared error on the 31 good validation bottles, **0.001329**. Widening the code to 256 helped only two bottles relative to the control. [Executed notebook](04_Bottleneck_and_Error_Maps.ipynb) · [Bottleneck comparison](Artifacts/session04_bottleneck_and_error_maps/capacity_comparison.png)
+
+![Bottle 195 unchanged and with a small central mark. Both error maps respond to the mark, and their cyan peak markers stay on the natural lower rim.](Artifacts/session04_bottleneck_and_error_maps/mark_diagnostic.png)
+
+In the bottom row I added a 5 × 5 mark inside the bottle. Both maps picked it up. The highest score in each map stayed at the same rim pixel as in the unmodified photo. This is the case I’ll revisit when turning a heatmap into an image score. [Paired scores](Artifacts/session04_bottleneck_and_error_maps/validation_predictions.csv) · [Session notes](PROJECT_REPORT.md)
+
 ## Run the notebooks locally
 
 1. Create a Python environment in this folder. The recorded run used Python 3.14 on Windows with CPU PyTorch. Install the dependencies with `python -m pip install -r requirements.txt`.
@@ -35,6 +43,7 @@ On a common 128 × 128 target, training the convolutional model at 128 reduced m
 3. Run `python -m jupyterlab` from the project directory and select the project environment. Run all cells in the Session 01 notebook to regenerate the manifest, figure and timing report. The CSV paths are relative to `Dataset/bottle`. Wall-clock and memory measurements depend on the machine.
 4. Run all cells in `02_Dense_Autoencoder.ipynb` with the frozen Session 01 manifest and audit present. It trains on the CPU and writes the selected weights, curves, validation scores and gallery under `Artifacts/session02_dense_autoencoder/`.
 5. Run all cells in `03_Convolutional_Autoencoder.ipynb` from the same directory. It reads the Session 02 checkpoint, results and per-bottle CSV, verifies the dense scores, and trains both convolutional models using `conv_autoencoder.py`. The notebook writes its own checkpoints and plots under `Artifacts/session03_convolutional_autoencoder/`.
+6. Run all cells in `04_Bottleneck_and_Error_Maps.ipynb`. It reuses the selected 128-pixel checkpoint and per-bottle results from Session 03, trains the two new bottleneck widths, and regenerates the paired validation scores and diagnostic galleries under `Artifacts/session04_bottleneck_and_error_maps/`.
 
 ## Build sequence
 

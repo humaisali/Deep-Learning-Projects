@@ -73,3 +73,28 @@ At 64 pixels, the three strided layers map a 3 × 64 × 64 image to 8 × 32 × 3
 
 **Three familiar bottles.** On the 128-pixel target, native training lowered MSE from 0.001281 to 0.000465 for `168.png` and from 0.001712 to 0.001214 for `006.png`. For `195.png`, it rose from 0.003548 to 0.004125. Both `195.png` and `060.png` had higher errors at the larger resolution. The gallery shows a broad bright band around the lower rim of `195.png` even though the part is good. In Session 04 I’ll keep 128 × 128 fixed, vary the bottleneck channel count, and compare absolute-error and structural-similarity maps on this rim. Calibration and benchmark testing are reserved for later sessions. [Paired reconstructions](Artifacts/session03_convolutional_autoencoder/paired_reconstructions.png)
 
+
+## Session 04 · Bottleneck width and two ways to measure local error
+
+I held the input at 128 × 128 and the latent grid at 4 × 4. One, four or sixteen channels give 16, 64 or 256 values to describe each photo. I reused the original 64-value checkpoint after reproducing all 31 validation errors. The two new models used the same 146 fitting bottles, 31 validation bottles, seed 404, Adam learning rate of 0.001, batch size of 16 and 400 updates. I used the same fitting mean, loss and lowest-validation-MSE checkpoint rule. Changing channel count also changes the number of trainable parameters and the shapes of the initialized layers. [Executed notebook](04_Bottleneck_and_Error_Maps.ipynb)
+
+| Latent values | Parameters | Selected epoch | Good validation MSE | Bottles with lower MSE than the control |
+|---:|---:|---:|---:|---:|
+| 16 | 9,988 | 38 | 0.00140783 | 1 / 31 |
+| 64 (control) | 10,711 | 40 | 0.00132885 | — |
+| 256 | 13,603 | 40 | 0.00147839 | 2 / 31 |
+
+The original 64-value model gave the best average reconstruction under this training budget. On bottle `195.png`, widening its code raised MSE from 0.004125 to 0.004946 and left a larger residual across the dark center. The narrower model scored 0.004543 and also struggled with the lower rim. The single-seed comparison leaves open how other initializations or longer training would affect the ranking. [Gallery](Artifacts/session04_bottleneck_and_error_maps/capacity_comparison.png) · [Per-bottle errors](Artifacts/session04_bottleneck_and_error_maps/validation_predictions.csv) · [Epoch histories](Artifacts/session04_bottleneck_and_error_maps/results.json)
+
+### Can I find a change when I know exactly where I made it?
+
+I added 0.30 to each RGB channel in rows 61–65 and columns 61–65 of a copy of bottle 195, using zero-based coordinates. The raw input change inside the square averaged 0.300. The average absolute change in the reconstruction inside that square was 0.00623, 0.00424 and 0.00448 for the 16-, 64- and 256-value codes. All three decoders reproduced little of this particular change. [Measured responses](Artifacts/session04_bottleneck_and_error_maps/results.json)
+
+For the heatmaps I used the same 64-value checkpoint on both inputs. The absolute-error map measures mean absolute RGB difference. My structural dissimilarity map uses Gaussian-weighted local SSIM in each RGB channel and averages (1 − SSIM) / 2. Each column shares its display scale across the two photos, and the cross marks the maximum before display scaling. [Paired diagnostic](Artifacts/session04_bottleneck_and_error_maps/mark_diagnostic.png) · [Original SSIM paper](https://ece.uwaterloo.ca/~z70wang/publications/ssim.html)
+
+| Map | Mean in the 25 pixels before marking | Mean after marking | Highest score on the marked photo | Location of that peak (x, y) |
+|---|---:|---:|---:|---|
+| Absolute RGB error | 0.01687 | 0.27889 | 0.50123 | (27, 90), lower-left rim |
+| Structural dissimilarity | 0.00951 | 0.47585 | 0.77916 | (38, 109), lower rim |
+
+The square stands out in both maps, and the SSIM response extends into the surrounding pixels. Meanwhile each map’s maximum stayed at its original rim location. A maximum-only score changed from 0.50168 to 0.50123 for absolute error and from 0.77897 to 0.77916 for structural dissimilarity. This example shows how a local change can be visible while barely moving the image maximum. It supplies no estimate of sensitivity to real defects. For Session 05 I’ll keep the 64-value checkpoint and compare whole-image and top-1% aggregation before calibrating a review threshold.
