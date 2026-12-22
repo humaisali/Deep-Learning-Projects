@@ -1,0 +1,46 @@
+{
+  "category": "bottle",
+  "side": 128,
+  "checkpoint": "Artifacts/session03_convolutional_autoencoder/conv128_best.pt",
+  "checkpoint_sha256": "b117728b978c5fdcfc436f66074cae6fe49a90e766b3526cec0a40db286d73e3",
+  "manifest_sha256": "c58e1484bcb42e037925d43a07c046523712866f50ad3bcf6ff7822c18f3be3c",
+  "input": "RGB, full image, PIL bilinear, float32 [0,1]",
+  "residual": "mean absolute RGB error",
+  "primary": "top1",
+  "top_pixels": 164,
+  "comparator": "whole",
+  "quantile": 0.95,
+  "method": "linear",
+  "review_if": "score > threshold",
+  "thresholds": {
+    "top1": 0.20327362194657325,
+    "whole": 0.02297809040173888
+  },
+  "calibration_count": 32,
+  "calibration_reviews": {
+    "top1": 2,
+    "whole": 2
+  },
+  "validation_probe": {
+    "clean": {
+      "top1": {
+        "score": 0.32125505805015564,
+        "decision": "Review"
+      },
+      "whole": {
+        "score": 0.03396570682525635,
+        "decision": "Review"
+      }
+    },
+    "marked": {
+      "top1": {
+        "score": 0.32348841428756714,
+        "decision": "Review"
+      },
+      "whole": {
+        "score": 0.034565381705760956,
+        "decision": "Review"
+      }
+    }
+  }
+}
