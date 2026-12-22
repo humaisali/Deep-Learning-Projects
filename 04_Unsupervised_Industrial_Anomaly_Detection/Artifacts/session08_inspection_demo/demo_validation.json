@@ -1,0 +1,17 @@
+{
+  "test_photos": 360,
+  "compared_predictions": 720,
+  "matching_decisions": 720,
+  "predictions_by_category": {
+    "bottle": 166,
+    "screw": 320,
+    "carpet": 234
+  },
+  "packaged_samples": 6,
+  "max_absolute_score_delta": 9.5367431640625e-07,
+  "max_absolute_map_delta": 1.2382864952087402e-05,
+  "cpu_scoring_median_ms": {
+    "conv": 3.9774999968358316,
+    "patch": 26.107699995918665
+  }
+}
