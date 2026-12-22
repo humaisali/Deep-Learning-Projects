@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspection Lab · Industrial anomaly detection</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="wordmark">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/><circle cx="12" cy="12" r="3"/></svg>
+        Inspection Lab
+      </div>
+      <span class="runtime"><span aria-hidden="true"></span> Local CPU inference</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Visual inspection</h1>
+      <p>Inspect a part and compare where two anomaly detectors find unusual details.</p>
+    </div>
+
+    <div class="layout">
+      <aside class="panel controls" aria-label="Inspection controls">
+        <h2>Input</h2>
+        <div class="field">
+          <label for="category">Part category</label>
+          <select id="category">
+            <option value="bottle">Bottle</option>
+            <option value="carpet">Carpet</option>
+            <option value="screw">Screw</option>
+          </select>
+        </div>
+        <div class="source-label">Benchmark samples</div>
+        <div class="sample-list" id="sample-list" aria-label="Benchmark samples"></div>
+        <div class="upload">
+          <input type="file" id="upload" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+          <button id="choose-file" class="upload-button" type="button" aria-describedby="upload-hint">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
+            Upload an image
+          </button>
+          <p id="upload-hint">PNG, JPEG, WebP · up to 12 MiB</p>
+        </div>
+        <div id="source-name" class="source-name" aria-live="polite"></div>
+        <button id="inspect" class="primary" type="button" disabled>Run inspection <span aria-hidden="true">→</span></button>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      </aside>
+
+      <section class="panel workspace" aria-label="Inspection results" aria-busy="true">
+        <div class="workspace-head">
+          <div>
+            <h2>Inspection result</h2>
+            <p id="result-source">Preparing the default sample</p>
+          </div>
+          <div role="group" aria-label="Displayed detector" class="segmented">
+            <button type="button" data-method="conv" aria-pressed="true">Autoencoder</button>
+            <button type="button" data-method="patch" aria-pressed="false">Patch features</button>
+          </div>
+        </div>
+
+        <div class="visuals">
+          <figure>
+            <figcaption>Input image <span>128 × 128</span></figcaption>
+            <div class="image-frame"><img id="original" alt="Input image resized to 128 pixels square" hidden></div>
+          </figure>
+          <figure>
+            <figcaption id="map-title">Anomaly overlay</figcaption>
+            <div class="image-frame"><img id="result-image" alt="Anomaly overlay showing unusually high reconstruction error" hidden></div>
+          </figure>
+        </div>
+
+        <div class="view-options">
+          <div role="group" aria-label="Image view" class="segmented small">
+            <button type="button" data-view="overlay" aria-pressed="true">Overlay</button>
+            <button type="button" data-view="heatmap" aria-pressed="false">Heatmap</button>
+            <button type="button" data-view="reconstruction" aria-pressed="false">Reconstruction</button>
+          </div>
+          <div class="legend" id="legend">
+            <span id="legend-unit">Absolute error</span><span>0</span><span class="gradient" aria-hidden="true"></span><span id="legend-max">—</span>
+          </div>
+        </div>
+
+        <div class="decision-grid" id="decisions" aria-live="polite">
+          <article class="decision-card" data-card="conv">
+            <div class="decision-heading"><h3>Convolutional autoencoder</h3><span class="status-pill">—</span></div>
+            <dl><div><dt>Score</dt><dd data-score>—</dd></div><div><dt>Review threshold</dt><dd data-threshold>—</dd></div><div><dt>Inference</dt><dd data-latency>—</dd></div></dl>
+          </article>
+          <article class="decision-card" data-card="patch">
+            <div class="decision-heading"><h3>ResNet patch features</h3><span class="status-pill">—</span></div>
+            <dl><div><dt>Score</dt><dd data-score>—</dd></div><div><dt>Review threshold</dt><dd data-threshold>—</dd></div><div><dt>Inference</dt><dd data-latency>—</dd></div></dl>
+          </article>
+        </div>
+        <p class="rule">Review means the score exceeds that detector’s threshold. The two scores use different units.</p>
+      </section>
+    </div>
+    <footer>MVTec AD sample images by MVTec Software GmbH · resized · CC BY-NC-SA 4.0</footer>
+  </main>
+</body>
+</html>

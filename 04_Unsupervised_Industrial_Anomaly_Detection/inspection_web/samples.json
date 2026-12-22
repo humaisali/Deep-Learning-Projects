@@ -1,0 +1,38 @@
+[
+  {
+    "id": "bottle-good",
+    "category": "bottle",
+    "label": "Good bottle",
+    "path": "test/good/001.png"
+  },
+  {
+    "id": "bottle-defect",
+    "category": "bottle",
+    "label": "Contamination",
+    "path": "test/contamination/006.png"
+  },
+  {
+    "id": "carpet-good",
+    "category": "carpet",
+    "label": "Good carpet",
+    "path": "test/good/000.png"
+  },
+  {
+    "id": "carpet-defect",
+    "category": "carpet",
+    "label": "Color defect",
+    "path": "test/color/000.png"
+  },
+  {
+    "id": "screw-good",
+    "category": "screw",
+    "label": "Good screw",
+    "path": "test/good/000.png"
+  },
+  {
+    "id": "screw-defect",
+    "category": "screw",
+    "label": "Head scratch",
+    "path": "test/scratch_head/019.png"
+  }
+]
