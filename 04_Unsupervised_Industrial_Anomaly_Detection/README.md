@@ -54,6 +54,21 @@ The locked benchmark scored **360 official test photos** across bottle, carpet a
 
 ![Official bottle, carpet and screw test examples with their masks, reconstruction residuals, and patch-distance maps.](Artifacts/session07_locked_benchmark/benchmark_cases.png)
 
+## Session 08 · Inspection Lab
+
+The local demo compares the locked autoencoder and ResNet patch detector on bottle, carpet and screw. It displays each detector’s **Pass** or **Review** decision, score, threshold and CPU scoring time. Switch between the overlay and heatmap, or view the autoencoder reconstruction. Six benchmark samples are included, and the demo accepts PNG, JPEG and WebP uploads.
+
+From the project folder, install the existing dependencies and start the demo.
+
+```sh
+python -m pip install -r requirements.txt
+python inspection_demo.py
+```
+
+Open [Inspection Lab](http://127.0.0.1:7860). The first run may download the standard ResNet-18 weights if they are absent from the local Torch cache. The demo reads the checkpoints and thresholds shipped in this repository. The included samples work without downloading the full MVTec AD dataset. [Session report](PROJECT_REPORT.md) · [Demo verification](Artifacts/session08_inspection_demo/demo_validation.json)
+
+![Inspection Lab comparing both detectors on a contaminated bottle, with the input, anomaly overlay, scores and review thresholds visible.](Artifacts/session08_inspection_demo/inspection_lab.png)
+
 ## Run the notebooks locally
 
 1. Create a Python environment in this folder. The recorded run used Python 3.14 on Windows with CPU PyTorch. Install the dependencies with `python -m pip install -r requirements.txt`.
