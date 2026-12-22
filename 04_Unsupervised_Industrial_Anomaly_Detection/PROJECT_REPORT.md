@@ -98,3 +98,31 @@ For the heatmaps I used the same 64-value checkpoint on both inputs. The absolut
 | Structural dissimilarity | 0.00951 | 0.47585 | 0.77916 | (38, 109), lower rim |
 
 The square stands out in both maps, and the SSIM response extends into the surrounding pixels. Meanwhile each map’s maximum stayed at its original rim location. A maximum-only score changed from 0.50168 to 0.50123 for absolute error and from 0.77897 to 0.77916 for structural dissimilarity. This example shows how a local change can be visible while barely moving the image maximum. It supplies no estimate of sensitivity to real defects. For Session 05 I’ll keep the 64-value checkpoint and compare whole-image and top-1% aggregation before calibrating a review threshold.
+
+## Session 05 · When does a bottle go to review?
+
+I fixed the 128-pixel, 64-value bottle checkpoint and chose the mean of the largest 1% of absolute RGB pixel errors before reading the 32 good calibration bottles. At 128 × 128, rounding up gives 164 pixels. I also measured the whole-image average. Each method received its own linearly interpolated 95th-percentile threshold. Scores strictly above the saved full-precision threshold trigger Review. All other scores receive Pass. [Executed notebook](05_Anomaly_Score_Calibration.ipynb) · [Frozen rules and checkpoint fingerprint](Artifacts/session05_score_calibration/thresholds.json)
+
+| Scoring rule | Review threshold (rounded) | Calibration reviews | Good validation bottle 195 | With artificial mark |
+|---|---:|---:|---:|---:|
+| Highest 1% mean (primary) | 0.203274 | 2/32 | 0.321255 | 0.323488 |
+| Whole-image mean | 0.022978 | 2/32 | 0.033966 | 0.034565 |
+
+Both rules sent the original good bottle 195 for review. The mark raised both scores, but its presence did not change either decision. On good calibration bottle 132, the primary score was 0.207022 and the whole-image mean was 0.021379. Only the localized score crossed its own boundary. Bottle 007 passed both rules. I independently replayed both scores on all 32 calibration images and verified the two thresholds and probe scores. [Per-bottle decisions](Artifacts/session05_score_calibration/calibration_scores.csv) · [Score distributions](Artifacts/session05_score_calibration/calibration_distribution.png)
+
+The nominal false-alarm target was 5%. Two calibration reviews correspond to 6.25% on the images used to set the rule. Independent false-positive rate, defect recall and AUROC remain for the locked benchmark. Session 06 can compare this reconstruction detector with a normal-patch feature bank.
+
+## Session 06 · How unfamiliar is this patch?
+
+I used a frozen ImageNet ResNet-18 on the same 128 × 128 whole-image inputs. I kept intermediate feature maps from layer2 and layer3, averaged each feature over its neighborhood, aligned both maps to the 16 × 16 grid and concatenated their normalized channel vectors. I sampled 4,096 of the 37,376 candidate patches from the 146 good fitting bottles with seed 404. Each bank row has 384 float32 values and the full bank tensor occupies 6.0 MiB. Its saved indices resolve each row back to a fitting photo and grid location. [Executed notebook](06_ResNet_Patch_Features.ipynb) · [Saved patch bank](Artifacts/session06_patch_features/bottle_patch_bank.pt) · [PatchCore paper](https://openaccess.thecvf.com/content/CVPR2022/html/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.html)
+
+For each query location I find the exact nearest stored vector and take its Euclidean distance. I average the three highest native-grid scores and interpolate the native heatmap for display. Three patches cover a coarser grid than the 164 pixels used by the autoencoder, and the detectors measure different quantities. For example, the top-left patch of validation bottle `168.png` matched the top-left patch of fitting bottle `025.png` at distance 0.03243. That match traces a single feature back to an actual good bottle. [Model and distance implementation](patch_detector.py) · [Thresholds, bank fingerprint and example match](Artifacts/session06_patch_features/results.json)
+
+| Detector | Review boundary | Good calibration reviews | Good validation reviews | Median and p95 CPU latency |
+|---|---:|---:|---:|---:|
+| ResNet patch distance | 0.413018 | 2 / 32 | 1 / 31 | 27.19 ms / 32.39 ms |
+| Convolutional reconstruction | 0.203274 | 2 / 32 | 4 / 31 | 4.42 ms / 5.33 ms |
+
+The patch threshold uses the linearly interpolated 95th percentile of the 32 good calibration scores. Each detector reviews a score strictly above its own full-precision boundary. Timings use four CPU threads and 31 preprocessed images scored one at a time after warm-up. They include model inference, map generation and score pooling. [Paired scores](Artifacts/session06_patch_features/paired_scores.csv) · [Timing details](Artifacts/session06_patch_features/results.json)
+
+Clean bottle `195.png` scored 0.3304 on patch distance and passed. Adding the same 5 × 5 mark as Session 04 raised the score to 0.7144 and moved the strongest feature response to the center. The autoencoder's score moved from 0.3213 to 0.3235 and both versions went to review. The patch map highlights a broader area around the mark because a feature summarizes a neighborhood. These examples cover good bottles and one synthetic change. Session 07 will measure AUROC, false positives and defect recall on the reserved official test set. [Paired heatmaps](Artifacts/session06_patch_features/paired_heatmaps.png)

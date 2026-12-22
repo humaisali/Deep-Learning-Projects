@@ -36,6 +36,18 @@ I compared 16, 64 and 256 latent values at 128 × 128. The original 64-value che
 
 In the bottom row I added a 5 × 5 mark inside the bottle. Both maps picked it up. The highest score in each map stayed at the same rim pixel as in the unmodified photo. This is the case I’ll revisit when turning a heatmap into an image score. [Paired scores](Artifacts/session04_bottleneck_and_error_maps/validation_predictions.csv) · [Session notes](PROJECT_REPORT.md)
 
+## Session 05 · Turning a heatmap into an inspection decision
+
+I send a bottle for review when the mean of its 164 largest pixel errors exceeds **0.203274** (rounded here). Two of the 32 good bottles used to calibrate the threshold exceeded it. Bottle `132.png` illustrates why the scoring rule matters. Its strongest errors triggered review even though its whole-image average passed. [Executed notebook](05_Anomaly_Score_Calibration.ipynb) · [Full-precision decision rules](Artifacts/session05_score_calibration/thresholds.json)
+
+![Ranked scores for the 32 good calibration bottles with a separate 95th-percentile boundary for each scoring rule.](Artifacts/session05_score_calibration/calibration_distribution.png)
+
+## Session 06 · Comparing patches with good bottles
+
+I built a bank of 4,096 patch features from 146 good fitting bottles using a frozen ImageNet ResNet-18. On the 31 good validation bottles, the patch detector sent one for review and the autoencoder sent four. The patch detector passed clean bottle `195.png` and flagged the copy with the artificial mark. The autoencoder sent both for review. [Executed notebook](06_ResNet_Patch_Features.ipynb) · [Paired scores](Artifacts/session06_patch_features/paired_scores.csv)
+
+![The same bottles shown with autoencoder residual maps and ResNet patch-distance maps. On bottle 195, the patch detector passes the clean image and highlights the artificial mark in the altered copy.](Artifacts/session06_patch_features/paired_heatmaps.png)
+
 ## Run the notebooks locally
 
 1. Create a Python environment in this folder. The recorded run used Python 3.14 on Windows with CPU PyTorch. Install the dependencies with `python -m pip install -r requirements.txt`.
@@ -44,6 +56,9 @@ In the bottom row I added a 5 × 5 mark inside the bottle. Both maps picked it u
 4. Run all cells in `02_Dense_Autoencoder.ipynb` with the frozen Session 01 manifest and audit present. It trains on the CPU and writes the selected weights, curves, validation scores and gallery under `Artifacts/session02_dense_autoencoder/`.
 5. Run all cells in `03_Convolutional_Autoencoder.ipynb` from the same directory. It reads the Session 02 checkpoint, results and per-bottle CSV, verifies the dense scores, and trains both convolutional models using `conv_autoencoder.py`. The notebook writes its own checkpoints and plots under `Artifacts/session03_convolutional_autoencoder/`.
 6. Run all cells in `04_Bottleneck_and_Error_Maps.ipynb`. It reuses the selected 128-pixel checkpoint and per-bottle results from Session 03, trains the two new bottleneck widths, and regenerates the paired validation scores and diagnostic galleries under `Artifacts/session04_bottleneck_and_error_maps/`.
+
+7. Run all cells in `05_Anomaly_Score_Calibration.ipynb` to replay the Session 04 mark, calibrate the Session 03 checkpoint and regenerate the thresholds, score table and distribution plot.
+8. Run all cells in `06_ResNet_Patch_Features.ipynb` using the same environment with Torchvision installed. The first run downloads the ResNet-18 ImageNet weights if the local Torch cache lacks them. The notebook uses the earlier checkpoint and calibration artifacts and saves its bank, threshold, paired scores and gallery under `Artifacts/session06_patch_features/`.
 
 ## Build sequence
 
