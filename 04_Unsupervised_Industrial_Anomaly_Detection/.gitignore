@@ -3,6 +3,8 @@ Dataset/
 !Artifacts/session02_dense_autoencoder/validation_predictions.csv
 !Artifacts/session03_convolutional_autoencoder/validation_predictions.csv
 !Artifacts/session04_bottleneck_and_error_maps/validation_predictions.csv
+!Artifacts/session05_score_calibration/calibration_scores.csv
+!Artifacts/session06_patch_features/paired_scores.csv
 .venv/
 .ipynb_checkpoints/
 __pycache__/

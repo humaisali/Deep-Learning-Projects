@@ -1,0 +1,84 @@
+{
+  "weights": "IMAGENET1K_V1",
+  "torch_version": "2.13.0+cpu",
+  "torchvision_version": "0.28.0+cpu",
+  "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "threads": 4,
+  "manifest_sha256": "c58e1484bcb42e037925d43a07c046523712866f50ad3bcf6ff7822c18f3be3c",
+  "reconstruction_checkpoint_sha256": "b117728b978c5fdcfc436f66074cae6fe49a90e766b3526cec0a40db286d73e3",
+  "bank_sha256": "4b77ced8b757a52cd2c8eaa804102f5d6a74748b653fb399bf22a2a9c8ed7eb2",
+  "seed": 404,
+  "input_side": 128,
+  "grid_shape": [
+    16,
+    16
+  ],
+  "candidate_patches": 37376,
+  "bank_shape": [
+    4096,
+    384
+  ],
+  "bank_bytes": 6291456,
+  "top_fraction": 0.01,
+  "top_patches": 3,
+  "quantile": 0.95,
+  "quantile_method": "linear",
+  "review_if": "score > threshold",
+  "patch_threshold": 0.4130178689956665,
+  "conv_threshold": 0.20327362194657325,
+  "latency_ms": {
+    "patch": {
+      "median_ms": 27.193000001716428,
+      "p95_ms": 32.39124999890919,
+      "samples": 31
+    },
+    "reconstruction": {
+      "median_ms": 4.423200000019278,
+      "p95_ms": 5.328600000211736,
+      "samples": 31
+    }
+  },
+  "example_neighbor": {
+    "query_path": "train/good/168.png",
+    "query_yx": [
+      0,
+      0
+    ],
+    "reference_path": "train/good/025.png",
+    "reference_yx": [
+      0,
+      0
+    ],
+    "distance": 0.03242553025484085
+  },
+  "gallery": [
+    {
+      "label": "168",
+      "patch_score": 0.22634990513324738,
+      "conv_score": 0.1049870178103447,
+      "patch_decision": "Pass",
+      "conv_decision": "Pass"
+    },
+    {
+      "label": "006",
+      "patch_score": 0.3896757662296295,
+      "conv_score": 0.16555704176425934,
+      "patch_decision": "Pass",
+      "conv_decision": "Pass"
+    },
+    {
+      "label": "195",
+      "patch_score": 0.33038434386253357,
+      "conv_score": 0.32125505805015564,
+      "patch_decision": "Pass",
+      "conv_decision": "Review"
+    },
+    {
+      "label": "195 marked",
+      "patch_score": 0.7144444584846497,
+      "conv_score": 0.32348841428756714,
+      "patch_decision": "Review",
+      "conv_decision": "Review"
+    }
+  ]
+}
