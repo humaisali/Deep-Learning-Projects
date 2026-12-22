@@ -1,0 +1,56 @@
+[
+  {
+    "category": "bottle",
+    "path": "test/good/006.png",
+    "conv": "Pass",
+    "patch": "Review"
+  },
+  {
+    "category": "bottle",
+    "path": "test/contamination/019.png",
+    "conv": "Pass",
+    "patch": "Pass"
+  },
+  {
+    "category": "bottle",
+    "path": "test/contamination/006.png",
+    "conv": "Review",
+    "patch": "Review"
+  },
+  {
+    "category": "carpet",
+    "path": "test/good/008.png",
+    "conv": "Pass",
+    "patch": "Review"
+  },
+  {
+    "category": "carpet",
+    "path": "test/metal_contamination/014.png",
+    "conv": "Pass",
+    "patch": "Pass"
+  },
+  {
+    "category": "carpet",
+    "path": "test/thread/008.png",
+    "conv": "Review",
+    "patch": "Review"
+  },
+  {
+    "category": "screw",
+    "path": "test/good/037.png",
+    "conv": "Pass",
+    "patch": "Review"
+  },
+  {
+    "category": "screw",
+    "path": "test/thread_side/021.png",
+    "conv": "Pass",
+    "patch": "Pass"
+  },
+  {
+    "category": "screw",
+    "path": "test/scratch_head/019.png",
+    "conv": "Review",
+    "patch": "Review"
+  }
+]

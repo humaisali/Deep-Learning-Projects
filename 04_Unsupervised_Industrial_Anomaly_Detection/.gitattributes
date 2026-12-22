@@ -1,2 +1,6 @@
 # Keep the exact CSV bytes fingerprinted by the Session 01 audit.
 Artifacts/session01_bottle_audit/split_manifest.csv -text
+
+# Preserve the bytes referenced by the Session 07 protocol and metrics.
+Artifacts/session07_locked_benchmark/*_train_split.csv -text
+Artifacts/session07_locked_benchmark/locked_protocol.json -text

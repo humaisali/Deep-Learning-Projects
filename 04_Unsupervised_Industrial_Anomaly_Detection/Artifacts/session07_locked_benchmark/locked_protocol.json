@@ -1,0 +1,100 @@
+{
+  "categories": {
+    "bottle": [
+      "conv",
+      "patch",
+      "dense"
+    ],
+    "carpet": [
+      "conv",
+      "patch"
+    ],
+    "screw": [
+      "conv",
+      "patch"
+    ]
+  },
+  "seed": 404,
+  "conv_epochs": 40,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "input_side": 128,
+  "dense_input_side": 64,
+  "pixel_grid": [
+    128,
+    128
+  ],
+  "pixel_masks": "adaptive max pooling on ground truth",
+  "score_maps": "bilinear interpolation to evaluation grid",
+  "score": "largest ceil(1% of native grid) mean",
+  "calibration_quantile": 0.95,
+  "quantile_method": "linear",
+  "review_if": "score > threshold",
+  "patch_weights": "IMAGENET1K_V1",
+  "patch_bank_rows": 4096,
+  "thresholds": {
+    "bottle": {
+      "conv": 0.20327362194657325,
+      "patch": 0.4130178689956665,
+      "dense": 0.07321766018867493
+    },
+    "screw": {
+      "conv": 0.24864664673805237,
+      "patch": 0.5915579199790955
+    },
+    "carpet": {
+      "conv": 0.22924001514911652,
+      "patch": 0.4601201117038727
+    }
+  },
+  "training_manifests": {
+    "bottle": {
+      "path": "Artifacts/session01_bottle_audit/split_manifest.csv",
+      "sha256": "c58e1484bcb42e037925d43a07c046523712866f50ad3bcf6ff7822c18f3be3c"
+    },
+    "screw": {
+      "path": "Artifacts/session07_locked_benchmark/screw_train_split.csv",
+      "sha256": "2f7255e891d9d7665c0095be88018c3bf2ab0b5cd229f7f44413c44c1956cb48"
+    },
+    "carpet": {
+      "path": "Artifacts/session07_locked_benchmark/carpet_train_split.csv",
+      "sha256": "7cadc2da85c504b7283c700858c22dae1998dab2ff88142c7a716b8a6d3ebbab"
+    }
+  },
+  "detectors": {
+    "bottle": {
+      "conv": {
+        "path": "Artifacts/session03_convolutional_autoencoder/conv128_best.pt",
+        "sha256": "b117728b978c5fdcfc436f66074cae6fe49a90e766b3526cec0a40db286d73e3"
+      },
+      "patch": {
+        "path": "Artifacts/session06_patch_features/bottle_patch_bank.pt",
+        "sha256": "4b77ced8b757a52cd2c8eaa804102f5d6a74748b653fb399bf22a2a9c8ed7eb2"
+      },
+      "dense": {
+        "path": "Artifacts/session02_dense_autoencoder/best.pt",
+        "sha256": "0ca54da2c15133332a47a8b9f4cabb79b435d1e56b64d8bb379702d8220ee683"
+      }
+    },
+    "screw": {
+      "conv": {
+        "path": "Artifacts/session07_locked_benchmark/screw_conv_best.pt",
+        "sha256": "f70f25cebf930c9a3a0dfcea47c51151c5af3161532ed592398badaea023a8fc"
+      },
+      "patch": {
+        "path": "Artifacts/session07_locked_benchmark/screw_patch_bank.pt",
+        "sha256": "382d2ba454adbba8344d54cd2acd96539dc9ec204e987fc598e34ac4dc2e15f2"
+      }
+    },
+    "carpet": {
+      "conv": {
+        "path": "Artifacts/session07_locked_benchmark/carpet_conv_best.pt",
+        "sha256": "6254856a786157835bdbfee300822aec1dce21e09fd0672207e623a08cde772a"
+      },
+      "patch": {
+        "path": "Artifacts/session07_locked_benchmark/carpet_patch_bank.pt",
+        "sha256": "f9fe2a07fb83a3a655913fcad11b0bdbfe73fee5a07008617e78ecb840c8d517"
+      }
+    }
+  }
+}
