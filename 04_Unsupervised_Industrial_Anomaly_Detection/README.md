@@ -48,6 +48,12 @@ I built a bank of 4,096 patch features from 146 good fitting bottles using a fro
 
 ![The same bottles shown with autoencoder residual maps and ResNet patch-distance maps. On bottle 195, the patch detector passes the clean image and highlights the artificial mark in the altered copy.](Artifacts/session06_patch_features/paired_heatmaps.png)
 
+## Session 07 · Testing on real defects
+
+The locked benchmark scored **360 official test photos** across bottle, carpet and screw. Averaged across the three categories, patch features reached **0.864 image AUROC** and **0.910 pixel AUROC**. The convolutional autoencoder reached **0.745** and **0.734**. At their calibrated thresholds, patch features caught more defects and flagged more good parts. On screw, the autoencoder had **0.925 image AUROC** but caught only **10 of 119** defects at its frozen threshold. [Executed notebook](07_Locked_MVTec_Benchmark.ipynb) · [Full metrics](Artifacts/session07_locked_benchmark/metrics.json) · [Per-photo decisions](Artifacts/session07_locked_benchmark/test_predictions.csv)
+
+![Official bottle, carpet and screw test examples with their masks, reconstruction residuals, and patch-distance maps.](Artifacts/session07_locked_benchmark/benchmark_cases.png)
+
 ## Run the notebooks locally
 
 1. Create a Python environment in this folder. The recorded run used Python 3.14 on Windows with CPU PyTorch. Install the dependencies with `python -m pip install -r requirements.txt`.
@@ -59,6 +65,7 @@ I built a bank of 4,096 patch features from 146 good fitting bottles using a fro
 
 7. Run all cells in `05_Anomaly_Score_Calibration.ipynb` to replay the Session 04 mark, calibrate the Session 03 checkpoint and regenerate the thresholds, score table and distribution plot.
 8. Run all cells in `06_ResNet_Patch_Features.ipynb` using the same environment with Torchvision installed. The first run downloads the ResNet-18 ImageNet weights if the local Torch cache lacks them. The notebook uses the earlier checkpoint and calibration artifacts and saves its bank, threshold, paired scores and gallery under `Artifacts/session06_patch_features/`.
+9. Run `python prepare_benchmark_categories.py carpet` and `python prepare_benchmark_categories.py screw` to obtain the two extra MVTec AD categories from the pinned mirror. Run all cells in `07_Locked_MVTec_Benchmark.ipynb`. The notebook selects and calibrates on good training photos, writes the locked protocol, then scores the official test splits. It saves predictions, masks, anomaly maps and metrics under `Artifacts/session07_locked_benchmark/`.
 
 ## Build sequence
 

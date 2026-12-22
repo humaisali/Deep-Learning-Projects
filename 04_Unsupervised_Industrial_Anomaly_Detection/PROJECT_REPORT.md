@@ -126,3 +126,23 @@ For each query location I find the exact nearest stored vector and take its Eucl
 The patch threshold uses the linearly interpolated 95th percentile of the 32 good calibration scores. Each detector reviews a score strictly above its own full-precision boundary. Timings use four CPU threads and 31 preprocessed images scored one at a time after warm-up. They include model inference, map generation and score pooling. [Paired scores](Artifacts/session06_patch_features/paired_scores.csv) · [Timing details](Artifacts/session06_patch_features/results.json)
 
 Clean bottle `195.png` scored 0.3304 on patch distance and passed. Adding the same 5 × 5 mark as Session 04 raised the score to 0.7144 and moved the strongest feature response to the center. The autoencoder's score moved from 0.3213 to 0.3235 and both versions went to review. The patch map highlights a broader area around the mark because a feature summarizes a neighborhood. These examples cover good bottles and one synthetic change. Session 07 will measure AUROC, false positives and defect recall on the reserved official test set. [Paired heatmaps](Artifacts/session06_patch_features/paired_heatmaps.png)
+
+## Session 07 · What happens at the calibrated threshold?
+
+I used 360 official test photos across bottle, carpet and screw. I kept the bottle checkpoints and both prior bottle thresholds. I calibrated the dense bottle model on the same good calibration set. For carpet and screw I fitted new 128-pixel convolutional models and separate 4,096-row patch banks. The good fitting, validation and calibration splits were 196/42/42 for carpet and 224/48/48 for screw. I saved the detector hashes, manifests and thresholds before opening official test images. [Locked protocol](Artifacts/session07_locked_benchmark/locked_protocol.json) · [Executed notebook](07_Locked_MVTec_Benchmark.ipynb)
+
+| Category | Detector | Image AUROC | Pixel AUROC | Pixel AP | False positives / good | Defects caught / defective |
+|---|---|---:|---:|---:|---:|---:|
+| Bottle | Dense | 0.983 | 0.901 | 0.502 | 4 / 20 | 61 / 63 |
+| Bottle | Convolutional | 0.908 | 0.821 | 0.277 | 2 / 20 | 49 / 63 |
+| Bottle | Patches | 0.996 | 0.968 | 0.573 | 1 / 20 | 61 / 63 |
+| Carpet | Convolutional | 0.402 | 0.559 | 0.028 | 0 / 28 | 2 / 89 |
+| Carpet | Patches | 0.941 | 0.971 | 0.444 | 8 / 28 | 82 / 89 |
+| Screw | Convolutional | 0.925 | 0.822 | 0.033 | 0 / 41 | 10 / 119 |
+| Screw | Patches | 0.654 | 0.789 | 0.028 | 4 / 41 | 42 / 119 |
+
+Pixel metrics use the same 128 × 128 evaluation grid across methods. Each downsampled mask cell is positive if its source bin contains a positive pixel. I report pixel average precision alongside AUROC because defects occupy a small fraction of pixels. The 0.822 pixel AUROC and 0.033 pixel AP for the screw autoencoder illustrate how differently these measures can describe sparse defects. [Full metrics and macro averages](Artifacts/session07_locked_benchmark/metrics.json)
+
+The largest gap was carpet. On the color defect in `test/color/000.png`, the convolutional score was 0.197 against a 0.229 threshold. Patch distance was 1.032 against a 0.460 threshold. The patch detector caught 82 of 89 carpet defects and also sent 8 of 28 good carpets for review. Screw shows a different problem: the autoencoder ranked defects comparatively well, but the fixed threshold captured only 10 of 119. This is why I need both ranking metrics and measured operating decisions. [All 803 model–photo decisions](Artifacts/session07_locked_benchmark/test_predictions.csv)
+
+The case gallery follows one false alarm, one difficult defect and one localized detection per category. Both methods missed `thread_side/021.png` on screw. For `thread/008.png` on carpet, both flagged the part, and the feature heatmap concentrated around the loose thread. The saved score maps and masks support replay of the pixel measurements. [Test gallery](Artifacts/session07_locked_benchmark/benchmark_cases.png)
