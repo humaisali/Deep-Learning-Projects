@@ -1,0 +1,108 @@
+{
+  "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+  "split_manifest_sha256": "ac7275038aaf3f718fe0077e4320cf7cf1ea557ea15d768cf6a9ca7d82dfb0e8",
+  "tokenizer_config_sha256": "87a0cd55cda12c53c4926f593818af5dfc8cd6331a6a295835cee8edc8c5269a",
+  "vocabulary_sha256": "e0dad8e5168ffde30fac3ae8d297f23d9e0434d09404499f48cdca1d8435d034",
+  "tfidf_validation_predictions_sha256": "deb1668e9ce9be44cacb732b9f5bc62c485e858de8a84b43e8d66f09a7535483",
+  "fit_reviews": 19902,
+  "validation_reviews": 4975,
+  "max_tokens": 256,
+  "negative_threshold_inclusive": 0.5,
+  "label_order": [
+    "negative",
+    "positive"
+  ],
+  "training": {
+    "device": "cpu",
+    "torch_version": "2.13.0+cpu",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "threads": 2,
+    "seed": 42,
+    "epochs": 3,
+    "total_updates": 1866,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "gradient_clip": 1.0,
+    "checkpoint_rule": "highest validation macro F1, earliest tie"
+  },
+  "model": {
+    "vocab_size": 20002,
+    "embedding_dim": 32,
+    "hidden_size": 32,
+    "trainable_parameters": 642209,
+    "selected_epoch": 3
+  },
+  "models": {
+    "tfidf": {
+      "macro_f1": 0.8663147198489511,
+      "accuracy": 0.8663316582914573,
+      "per_class": {
+        "negative": {
+          "precision": 0.872436423297785,
+          "recall": 0.8573155985489722,
+          "f1-score": 0.8648099207155926,
+          "support": 2481.0
+        },
+        "positive": {
+          "precision": 0.8604651162790697,
+          "recall": 0.8753007217321572,
+          "f1-score": 0.8678195189823097,
+          "support": 2494.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2127,
+          354
+        ],
+        [
+          311,
+          2183
+        ]
+      ]
+    },
+    "vanilla_rnn": {
+      "macro_f1": 0.7105853864120334,
+      "accuracy": 0.7107537688442211,
+      "per_class": {
+        "negative": {
+          "precision": 0.7194608256107835,
+          "recall": 0.6884320838371625,
+          "f1-score": 0.7036045314109166,
+          "support": 2481.0
+        },
+        "positive": {
+          "precision": 0.7028066128412149,
+          "recall": 0.7329591018444266,
+          "f1-score": 0.7175662414131502,
+          "support": 2494.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1708,
+          773
+        ],
+        [
+          666,
+          1828
+        ]
+      ]
+    }
+  },
+  "paired_correctness": {
+    "both_correct": 3245,
+    "tfidf_only_correct": 1065,
+    "rnn_only_correct": 291,
+    "both_wrong": 374
+  },
+  "padding_check": {
+    "review_id": "train/neg/2331_1.txt",
+    "true_length": 11,
+    "padded_batch_width": 111,
+    "alone_logit": -0.12991265952587128,
+    "padded_batch_logit": -0.1299125850200653,
+    "absolute_logit_difference": 7.450580596923828e-08
+  }
+}
