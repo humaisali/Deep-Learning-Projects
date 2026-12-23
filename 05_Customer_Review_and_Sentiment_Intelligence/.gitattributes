@@ -1,0 +1,5 @@
+# Preserve the exact bytes verified across fresh notebook runs.
+Artifacts/session01_imdb_audit/split_manifest.csv -text
+Artifacts/session01_imdb_audit/vocabulary.json -text
+Artifacts/session01_imdb_audit/tokenizer.json -text
+Artifacts/session01_imdb_audit/review_trace.json -text
