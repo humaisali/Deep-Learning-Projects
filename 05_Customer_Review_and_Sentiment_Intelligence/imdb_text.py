@@ -20,3 +20,8 @@ def tokenize(text):
 def encode(tokens, vocabulary, cap):
     """Keep the leading token window and map unseen tokens to the unknown ID."""
     return [vocabulary.get(token, UNK_ID) for token in tokens[:cap]]
+
+
+def tokenize_window(text, cap):
+    """Return the leading tokens before feature extraction."""
+    return tokenize(text)[:cap]

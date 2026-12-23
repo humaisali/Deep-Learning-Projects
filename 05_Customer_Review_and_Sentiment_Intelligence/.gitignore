@@ -1,3 +1,4 @@
 Dataset/
 .ipynb_checkpoints/
 !Artifacts/session01_imdb_audit/split_manifest.csv
+!Artifacts/session02_tfidf_baseline/*.csv
