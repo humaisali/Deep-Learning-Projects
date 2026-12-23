@@ -18,6 +18,14 @@ With the first 256 tokens of each review, TF–IDF and logistic regression reach
 
 [Executed notebook](02_TFIDF_Bag_of_Words.ipynb) · [Validation predictions](Artifacts/session02_tfidf_baseline/validation_predictions.csv) · [Session report](PROJECT_REPORT.md#session-02--how-far-can-individual-words-take-me)
 
+## Session 03 · A vanilla RNN
+
+On the same 4,975 validation reviews, the vanilla RNN reached **0.7106 macro F1** and TF–IDF reached **0.8663**. Swapping “good” and “bad” changed the RNN’s negative score from **79.67% to 86.36%**. Both scores cleared the negative threshold. The RNN correctly classified the real late-reversal review that TF–IDF missed.
+
+![Vanilla RNN fitting and validation loss, with validation macro F1 compared against TF–IDF](Artifacts/session03_vanilla_rnn/learning_curves.png)
+
+[Executed notebook](03_Vanilla_RNN.ipynb) · [Paired validation predictions](Artifacts/session03_vanilla_rnn/paired_validation_predictions.csv) · [Session report](PROJECT_REPORT.md#session-03--what-did-word-order-change)
+
 ## Reproduce Session 01
 
 1. From this directory, install the notebook dependencies into your Python environment with `python -m pip install -r requirements.txt`.
@@ -29,3 +37,7 @@ For subsequent sessions, use the IDs and split assignments in the [manifest](Art
 ## Reproduce Session 02
 
 Install the updated `requirements.txt` in the notebook environment and keep the IMDb archive and Session 01 artifacts in place. Run all cells in `02_TFIDF_Bag_of_Words.ipynb` from the project directory. It writes the fitted pipeline, validation scores, exact review contributions, and the comparison figure under `Artifacts/session02_tfidf_baseline/`. The saved pipeline expects raw review bodies and applies the 256-token window itself.
+
+## Reproduce Session 03
+
+Keep the IMDb archive and Session 01–02 artifacts in place, then run all cells in `03_Vanilla_RNN.ipynb` from the project directory. The notebook trains three CPU epochs and writes the best validation checkpoint, learning curves, paired predictions, and worked examples to `Artifacts/session03_vanilla_rnn/`. The checkpoint uses the Session 01 vocabulary and the model class in `sentiment_rnn.py`.

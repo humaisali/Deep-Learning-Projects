@@ -52,3 +52,22 @@ One mixed review praises the scares and calls the plot weak. The token `bad` app
 ### Which cases will I carry into the RNN?
 
 I swapped “good” and “bad” in the word-order pair. Both versions produced identical TF–IDF vectors and **88.66% negative scores**. I also fixed three real validation IDs before training, covering negation, mixed opinions and a late reversal. In the late-reversal case, the author criticized the action and plot, then said the ideas outweighed those shortcomings. All 169 tokens were visible and the model still scored the review **56.60% negative**. I’ll compare the RNN on these same cases and on overall validation macro F1. [Fixed cases and scores](Artifacts/session02_tfidf_baseline/review_examples.json)
+
+## Session 03 · What did word order change?
+
+I trained a one-layer tanh RNN with 32-value embeddings and a 32-value hidden state on the first 256 tokens of each frozen fitting review. Its 642,209 trainable parameters include the embeddings from the Session 01 vocabulary. I used Adam at learning rate 0.001 and clipped gradient norms at 1.0. Three CPU epochs took 69 seconds of training updates, with 622 updates each. Validation macro F1 rose from **0.5746** to **0.6819** to **0.7106**, so I saved epoch 3. [Executed notebook](03_Vanilla_RNN.ipynb) · [Training history](Artifacts/session03_vanilla_rnn/training_history.csv) · [Checkpoint](Artifacts/session03_vanilla_rnn/best.pt)
+
+| Model | Macro F1 | Accuracy | Negative precision | Negative recall |
+|---|---:|---:|---:|---:|
+| TF–IDF + logistic regression | 0.8663 | 86.63% | 87.24% | 85.73% |
+| Vanilla RNN | 0.7106 | 71.08% | 71.95% | 68.84% |
+
+On the same validation IDs, the RNN alone was correct on **291** reviews and TF–IDF alone was correct on **1,065**. Both were correct on **3,245** and both missed **374**. At the shared 0.50 threshold, the RNN caught **1,708 of 2,481** negatives and flagged **666 of 2,494** positives. I kept the official test split closed. [Metrics](Artifacts/session03_vanilla_rnn/metrics.json) · [Paired validation predictions](Artifacts/session03_vanilla_rnn/paired_validation_predictions.csv)
+
+### Which review changed?
+
+TF–IDF scored both word-order probes **88.66% negative**. The RNN assigned **79.67%** to the sentence ending in “good” and **86.36%** to the one ending in “bad.” Both still landed above the negative threshold. On the real late-reversal review, the RNN’s **18.66% negative score** correctly yielded a positive label. TF–IDF had scored it **56.60% negative**. Both models correctly classified the fixed negation and mixed-opinion cases. [Probe scores and fixed cases](Artifacts/session03_vanilla_rnn/review_examples.json)
+
+### What carries into the LSTM comparison?
+
+Before training, I recomputed two tanh hidden-state updates from the initialized weights and checked them against PyTorch. After training, scoring the same 11-token review alone and in a 111-token-wide padded batch changed its logit by about **7.5 × 10⁻⁸**. The classifier reads the state at the true final token. By epoch 3, gradient clipping activated on **429 of 622** updates. In Session 04 I’ll use the controlled memory task to measure how the training signal changes as a cue moves farther from the final prediction. [Hidden-state and padding checks](Artifacts/session03_vanilla_rnn/review_examples.json) · [Learning curves](Artifacts/session03_vanilla_rnn/learning_curves.png)
