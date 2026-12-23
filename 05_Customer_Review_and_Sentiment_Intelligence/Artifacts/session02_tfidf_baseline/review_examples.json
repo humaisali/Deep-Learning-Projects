@@ -1,0 +1,47 @@
+{
+  "word_order_probe": [
+    {
+      "text": "I expected it to be bad, but it was good.",
+      "negative_score": 0.8866002717420738
+    },
+    {
+      "text": "I expected it to be good, but it was bad.",
+      "negative_score": 0.8866002717420738
+    }
+  ],
+  "validation_cases": [
+    {
+      "case": "negation",
+      "review_id": "train/pos/500_9.txt",
+      "true_label": "positive",
+      "prediction": "positive",
+      "negative_score": 0.34501998829411995,
+      "retained_tokens": 125,
+      "truncated": false
+    },
+    {
+      "case": "mixed_opinions",
+      "review_id": "train/neg/138_4.txt",
+      "true_label": "negative",
+      "prediction": "negative",
+      "negative_score": 0.9268457165695367,
+      "retained_tokens": 111,
+      "truncated": false
+    },
+    {
+      "case": "late_reversal",
+      "review_id": "train/pos/3375_9.txt",
+      "true_label": "positive",
+      "prediction": "negative",
+      "negative_score": 0.5659824038306794,
+      "retained_tokens": 169,
+      "truncated": false
+    }
+  ],
+  "worked_review": {
+    "review_id": "train/neg/138_4.txt",
+    "intercept": 0.2961287491283085,
+    "positive_log_odds": -2.5392164361125924,
+    "negative_score": 0.9268457165695367
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+  "split_manifest_sha256": "ac7275038aaf3f718fe0077e4320cf7cf1ea557ea15d768cf6a9ca7d82dfb0e8",
+  "tokenizer_config_sha256": "87a0cd55cda12c53c4926f593818af5dfc8cd6331a6a295835cee8edc8c5269a",
+  "sklearn_version": "1.8.0",
+  "fit_reviews": 19902,
+  "validation_reviews": 4975,
+  "max_tokens": 256,
+  "truncation": "keep first tokens",
+  "vectorizer": {
+    "features": 20000,
+    "max_features": 20000,
+    "norm": "l2",
+    "smooth_idf": true
+  },
+  "logistic": {
+    "C": 1.0,
+    "solver": "liblinear",
+    "seed": 42,
+    "iterations": 5
+  },
+  "fit_seconds": 3.765084599996044,
+  "negative_threshold_inclusive": 0.5,
+  "label_order": [
+    "negative",
+    "positive"
+  ],
+  "models": {
+    "majority": {
+      "macro_f1": 0.33391350917124113,
+      "accuracy": 0.5013065326633166,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2481.0
+        },
+        "positive": {
+          "precision": 0.5013065326633166,
+          "recall": 1.0,
+          "f1-score": 0.6678270183424823,
+          "support": 2494.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          2481
+        ],
+        [
+          0,
+          2494
+        ]
+      ]
+    },
+    "tfidf": {
+      "macro_f1": 0.8663147198489511,
+      "accuracy": 0.8663316582914573,
+      "per_class": {
+        "negative": {
+          "precision": 0.872436423297785,
+          "recall": 0.8573155985489722,
+          "f1-score": 0.8648099207155926,
+          "support": 2481.0
+        },
+        "positive": {
+          "precision": 0.8604651162790697,
+          "recall": 0.8753007217321572,
+          "f1-score": 0.8678195189823097,
+          "support": 2494.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2127,
+          354
+        ],
+        [
+          311,
+          2183
+        ]
+      ]
+    }
+  }
+}
