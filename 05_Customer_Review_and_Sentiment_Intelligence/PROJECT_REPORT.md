@@ -31,3 +31,24 @@ The median fitting review was 201 tokens. Doubling the window preserved the comp
 ### What carries into Session 02
 
 I’ll fit the unigram TF–IDF baseline on the first **256 tokens** of each fitting review. I’ll use the same frozen split and compare the word-order pair from the notebook, which has identical unigram counts. Two fresh-kernel runs produced byte-identical split manifests, vocabulary files, tokenizer settings and review traces. [Implementation plan](PROJECT_PLAN.md)
+
+## Session 02 · How far can individual words take me?
+
+I used the frozen 19,902 fitting and 4,975 validation IDs and checked each review’s normalized text against the manifest. I trained a unigram TF–IDF vectorizer with 20,000 features and a logistic classifier on the first 256 tokens of each fitting review. The vectorizer learned its vocabulary and document frequencies from those retained fitting windows. The majority classifier used the same fitting labels and always predicted positive. [Executed notebook](02_TFIDF_Bag_of_Words.ipynb) · [Fitted pipeline](Artifacts/session02_tfidf_baseline/tfidf_logistic.joblib)
+
+| Model | Macro F1 | Accuracy | Negative precision | Negative recall |
+|---|---:|---:|---:|---:|
+| Fitting majority | 0.3339 | 50.13% | 0.00% | 0.00% |
+| TF–IDF + logistic regression | 0.8663 | 86.63% | 87.24% | 85.73% |
+
+At a negative score of 0.50 or higher, TF–IDF caught **2,127 of 2,481** negative reviews, missed **354**, and flagged **311 of 2,494** positive reviews. I used only fitting and validation bodies in this session. I’ll keep the official test scores for Session 07. [Metrics and raw counts](Artifacts/session02_tfidf_baseline/metrics.json) · [Per-review scores](Artifacts/session02_tfidf_baseline/validation_predictions.csv)
+
+Two fresh-kernel runs produced byte-identical prediction tables, token weights, case scores, contributions, and confusion matrices. Reloading the saved pipeline reproduced every validation score in each run.
+
+### Which words moved one score?
+
+One mixed review praises the scares and calls the plot weak. The token `bad` appears three times, including in “wasn’t too bad.” All three occurrences contribute together, reducing the positive log-odds by **1.313**. The seven asterisks contribute another **−0.662**. The tokens `liked` and `good` move the score in the positive direction. Adding every term and the intercept reproduces the model’s **92.68% negative score**. The asterisks illustrate how review formatting can influence the model alongside sentiment words. [Token contribution table](Artifacts/session02_tfidf_baseline/worked_review_contributions.csv) · [Largest vocabulary coefficients](Artifacts/session02_tfidf_baseline/token_weights.csv)
+
+### Which cases will I carry into the RNN?
+
+I swapped “good” and “bad” in the word-order pair. Both versions produced identical TF–IDF vectors and **88.66% negative scores**. I also fixed three real validation IDs before training, covering negation, mixed opinions and a late reversal. In the late-reversal case, the author criticized the action and plot, then said the ideas outweighed those shortcomings. All 169 tokens were visible and the model still scored the review **56.60% negative**. I’ll compare the RNN on these same cases and on overall validation macro F1. [Fixed cases and scores](Artifacts/session02_tfidf_baseline/review_examples.json)
