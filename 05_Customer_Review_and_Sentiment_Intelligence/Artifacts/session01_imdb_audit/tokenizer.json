@@ -1,0 +1,14 @@
+{
+  "normalization": "html.unescape, Unicode NFKC, replace HTML breaks and curly apostrophes, casefold",
+  "token_pattern": "[^\\W_]+(?:'[^\\W_]+)*|[^\\w\\s]",
+  "reserved_ids": {
+    "<pad>": 0,
+    "<unk>": 1
+  },
+  "vocabulary_source": "complete fitting reviews",
+  "maximum_learned_types": 20000,
+  "vocabulary_tie_break": "frequency descending, token ascending",
+  "truncation": "keep first tokens",
+  "padding": "right",
+  "max_tokens": 256
+}

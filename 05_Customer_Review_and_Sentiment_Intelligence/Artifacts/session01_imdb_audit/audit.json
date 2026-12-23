@@ -1,0 +1,110 @@
+{
+  "seed": 42,
+  "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+  "split_counts": {
+    "excluded_overlap": {
+      "neg": 95,
+      "pos": 28
+    },
+    "fit": {
+      "neg": 9924,
+      "pos": 9978
+    },
+    "test": {
+      "neg": 12500,
+      "pos": 12500
+    },
+    "validation": {
+      "neg": 2481,
+      "pos": 2494
+    }
+  },
+  "duplicate_audit": {
+    "original_train_repeated_groups": 95,
+    "original_test_repeated_groups": 193,
+    "original_train_conflicting_groups": 0,
+    "original_train_test_overlap_groups": 123,
+    "original_test_rows_matching_train": 123
+  },
+  "reviews_with_html_breaks": 29200,
+  "empty_after_tokenization": 0,
+  "fitting_length_quantiles": {
+    "0.0": 11.0,
+    "0.25": 146.0,
+    "0.5": 201.0,
+    "0.75": 327.75,
+    "0.9": 529.0,
+    "0.95": 689.9500000000007,
+    "1.0": 2739.0
+  },
+  "vocabulary_size": 20002,
+  "full_review_token_coverage": {
+    "fit": 0.977442142856877,
+    "validation": 0.9747781030283157
+  },
+  "truncation": {
+    "128": {
+      "reviews_truncated": 16837,
+      "percent_reviews_truncated": 84.59953773490102,
+      "percent_tokens_lost": 54.78217119142417
+    },
+    "256": {
+      "reviews_truncated": 7179,
+      "percent_reviews_truncated": 36.0717515827555,
+      "percent_tokens_lost": 28.25673317631613
+    }
+  },
+  "selected_cap": 256,
+  "worked_review_id": "train/neg/10040_2.txt",
+  "pilot": {
+    "batch_size": 32,
+    "warmup_steps": 2,
+    "timed_steps": 12,
+    "torch_threads": 2,
+    "torch_version": "2.13.0+cpu",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python": "3.14.6",
+    "timings": {
+      "128": {
+        "timed_seconds": 0.5851864999931422,
+        "reviews_per_second": 656.2010572774664,
+        "estimated_epoch_minutes": 0.505485317832618,
+        "step_seconds": [
+          0.04767580000043381,
+          0.04911609999544453,
+          0.04615909999847645,
+          0.04616420000093058,
+          0.045717600005446,
+          0.052511199995933566,
+          0.04837489999772515,
+          0.047045699997397605,
+          0.05378719999862369,
+          0.04803199999878416,
+          0.04898630000388948,
+          0.05161640000005718
+        ]
+      },
+      "256": {
+        "timed_seconds": 0.7811114999858546,
+        "reviews_per_second": 491.6071521248298,
+        "estimated_epoch_minutes": 0.6747257410034062,
+        "step_seconds": [
+          0.06274219999613706,
+          0.07000839999818709,
+          0.06556370000180323,
+          0.0739404000050854,
+          0.062401999995927326,
+          0.06303710000065621,
+          0.061206899998069275,
+          0.06390370000008261,
+          0.07235709999804385,
+          0.06144369999674382,
+          0.06017479999718489,
+          0.06433149999793386
+        ]
+      }
+    },
+    "planned_epochs": 3,
+    "updates_per_epoch": 622
+  }
+}
