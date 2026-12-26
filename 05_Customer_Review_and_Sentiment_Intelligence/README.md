@@ -50,6 +50,14 @@ The **GRU** led the recurrent models at **0.7953 validation macro F1**, ahead of
 
 [Executed notebook](06_GRU_and_Model_Selection.ipynb) · [Five-model comparison](Artifacts/session06_gru/five_model_comparison.csv) · [Frozen selection](Artifacts/session06_gru/selection.json) · [Session report](PROJECT_REPORT.md#session-06--which-recurrent-model-should-carry-forward)
 
+## Session 07 · Locked IMDb and Amazon benchmark
+
+On the official IMDb test split, TF–IDF led at **0.8644 macro F1** and the GRU led the recurrent models at **0.7908**. On the frozen 5,000-review Amazon All Beauty sample, TF–IDF reached **0.7568** and the GRU reached **0.7120**. At the shared cutoff, TF–IDF caught **789 of 1,201** negative-rated product reviews and the GRU caught **632**.
+
+![IMDb test macro F1 for all five models and the IMDb-to-Amazon transfer comparison](Artifacts/session07_locked_benchmark/benchmark_comparison.png)
+
+[Executed notebook](07_Locked_Sentiment_Benchmark.ipynb) · [Benchmark summary](Artifacts/session07_locked_benchmark/benchmark_summary.csv) · [Frozen Amazon sample](Artifacts/session07_locked_benchmark/amazon_sample_manifest.csv) · [Session report](PROJECT_REPORT.md#session-07--what-transferred-to-product-reviews)
+
 ## Reproduce Session 01
 
 1. From this directory, install the notebook dependencies into your Python environment with `python -m pip install -r requirements.txt`.
@@ -77,3 +85,9 @@ Keep the IMDb archive and Session 01 and 04 artifacts in place, then run all cel
 ## Reproduce Session 06
 
 Keep the IMDb archive and Session 01–05 artifacts in place, then run all cells in `06_GRU_and_Model_Selection.ipynb` from the project directory. The notebook trains three CPU epochs, replays all five model files, and measures latency from raw review text. It writes the GRU checkpoint, paired validation predictions, comparison table, and model selection to `Artifacts/session06_gru/`.
+
+## Reproduce Session 07
+
+1. Keep the IMDb archive and the frozen Session 01–06 artifacts in place. Use the All Beauty source path and SHA-256 in the [benchmark lock](Artifacts/session07_locked_benchmark/benchmark_lock.json). The sampler accepts the official compressed archive or the authors’ pinned plain JSONL file. [Amazon release and schema](https://amazon-reviews-2023.github.io/) · [Pinned author-hosted file](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/blob/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/All_Beauty.jsonl)
+2. Run `python prepare_amazon_sample.py` from this folder. It reconstructs the seeded sample and verifies the existing lock and manifest byte for byte.
+3. Run all cells in `07_Locked_Sentiment_Benchmark.ipynb`. The notebook verifies the source files, sample rows, and checkpoint hashes before scoring. Predictions and metrics go to `Artifacts/session07_locked_benchmark/`.

@@ -148,3 +148,36 @@ The GRU improved from **0.6917** to **0.7720** to **0.7953** macro F1 in about t
 The GRU correctly classified the mixed-opinion and late-reversal reviews and missed the fixed negation case. It scored the two word-order probes **56.05%** and **71.85%** negative, so both crossed the shared threshold. I recomputed one reset and update gate calculation from the checkpoint and confirmed that the short review’s score was stable when padded in a batch. [Fixed reviews, gate trace and padding check](Artifacts/session06_gru/review_examples.json)
 
 I froze the five model files, the split and preprocessing fingerprints, and the 0.50 decision rule. The Session 07 recipe specifies all five models for official IMDb and pairs TF–IDF with the GRU for Amazon All Beauty. It records the rating mapping, duplicate and overlap rules, and seeded 5,000-review sampling cap before those scores are computed. [Frozen selection and benchmark recipe](Artifacts/session06_gru/selection.json)
+
+## Session 07 · What transferred to product reviews?
+
+I used the five Session 06 model files and the shared 256-token window and 0.50 negative cutoff. I froze the Amazon sample by source row number and normalized text fingerprint before inference. I scored review bodies as written, with 1–2 stars treated as negative and 4–5 as positive. The official IMDb benchmark contains 25,000 reviews. Its overlap-free subset drops the 123 rows flagged by the Session 01 audit and uses the same predictions. [Executed benchmark](07_Locked_Sentiment_Benchmark.ipynb) · [Frozen input lock](Artifacts/session07_locked_benchmark/benchmark_lock.json)
+
+I verified the authors’ pinned All Beauty file and scanned **701,528** source rows. The audit excluded 56,307 three-star rows, 696 empty normalized bodies, 16,840 rows in conflicting-label groups, and 42,155 extra copies in same-label groups. No eligible body matched a normalized IMDb review. I sampled 5,000 of the 585,530 eligible unique rows with seed 42. The resulting cohort contains **1,201 negative** and **3,799 positive** reviews. [Sample manifest](Artifacts/session07_locked_benchmark/amazon_sample_manifest.csv) · [Amazon release and schema](https://amazon-reviews-2023.github.io/)
+
+### Official IMDb test
+
+| Model | Macro F1, all 25,000 | Macro F1, overlap-free 24,877 | Negative precision | Negative recall |
+|---|---:|---:|---:|---:|
+| TF–IDF | 0.8644 | 0.8646 | 86.75% | 86.02% |
+| GRU | 0.7908 | 0.7912 | 88.76% | 67.29% |
+| Bidirectional LSTM | 0.7677 | 0.7681 | 84.22% | 66.52% |
+| LSTM | 0.7566 | 0.7570 | 79.50% | 69.41% |
+| Vanilla RNN | 0.7015 | 0.7018 | 71.14% | 67.86% |
+
+TF–IDF caught 10,752 of 12,500 negative IMDb reviews and the GRU caught 8,411. The GRU made 1,065 false flags on positive reviews, compared with TF–IDF’s 1,642. The model order by macro F1 was the same on the full test and overlap-free subset. The precision and recall columns above use the full test. [IMDb predictions](Artifacts/session07_locked_benchmark/imdb_test_predictions.csv) · [Full per-class results and confusion matrices](Artifacts/session07_locked_benchmark/metrics.json)
+
+### Amazon All Beauty transfer
+
+| Model | Macro F1 | Negative precision | Negative recall | Negative caught | Negative missed | Positive flagged |
+|---|---:|---:|---:|---:|---:|---:|
+| TF–IDF | 0.7568 | 61.35% | 65.70% | 789 | 412 | 497 |
+| GRU | 0.7120 | 58.74% | 52.62% | 632 | 569 | 444 |
+
+On the sampled ratings, TF–IDF caught **157 more** negative-rated reviews and made **53 more** false flags on positive-rated reviews. On the retained windows, the recurrent unknown-token rate rose from **2.78% on IMDb to 4.96% on Amazon**. The fraction of truncated reviews fell from **34.72% to 0.90%**. Short inputs can still contain unfamiliar product vocabulary. The macro F1 comparison also reflects the shift from IMDb labels to product stars and the more positive class mix in this sample. [Amazon predictions](Artifacts/session07_locked_benchmark/amazon_sample_predictions.csv) · [Comparison figure](Artifacts/session07_locked_benchmark/benchmark_comparison.png)
+
+### Where the two models disagreed
+
+The one-star review `All_Beauty:155588` opens with a sarcastic comparison, complains about a hair product, and ends by saying the reviewer is done with it. The two models received all 163 tokens. Product terms including “conditioner” and the brand name mapped to the GRU’s unknown ID. TF–IDF’s negative score was **0.689**, and the GRU’s was **0.072**. The notebook traces the opening and closing text to both decisions. The unknown tokens and sarcasm show challenges in the input. The scores alone cannot identify what caused the disagreement. [Worked review trace](Artifacts/session07_locked_benchmark/amazon_error_cases.json)
+
+The four-star spray-bottle review `All_Beauty:127024` praises the bottle and complains about its spray head. Both models flagged it. The review illustrates the gap between a positive rating and a complaint within the text. In the one-star scent review `All_Beauty:299534`, truncation dropped the final period and kept the complaint. Both models still passed it. The four-star review `All_Beauty:103491` retained an explicit star phrase and lost its closing recommendation. TF–IDF flagged it and the GRU passed it. I’ll carry the locked checkpoints and benchmark cases into the demo. [Failure cases](Artifacts/session07_locked_benchmark/amazon_error_cases.json)
