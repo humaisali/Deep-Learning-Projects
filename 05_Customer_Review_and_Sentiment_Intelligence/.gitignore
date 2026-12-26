@@ -4,3 +4,4 @@ Dataset/
 !Artifacts/session02_tfidf_baseline/*.csv
 !Artifacts/session03_vanilla_rnn/*.csv
 !Artifacts/session04_lstm/*.csv
+!Artifacts/session05_bidirectional_lstm/*.csv
