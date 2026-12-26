@@ -5,3 +5,4 @@ Dataset/
 !Artifacts/session03_vanilla_rnn/*.csv
 !Artifacts/session04_lstm/*.csv
 !Artifacts/session05_bidirectional_lstm/*.csv
+!Artifacts/session06_gru/*.csv

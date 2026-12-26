@@ -58,3 +58,18 @@ class BidirectionalReviewLSTM(nn.Module):
         )
         _, (hidden, _) = self.rnn(packed)
         return self.output(torch.cat((hidden[0], hidden[1]), dim=1)).squeeze(-1)
+
+
+class ReviewGRU(nn.Module):
+    """Predict sentiment at the last real token with a single forward GRU."""
+
+    def __init__(self, vocab_size, embedding_dim, hidden_size):
+        super().__init__()
+        self.embedding = nn.Embedding(vocab_size, embedding_dim, padding_idx=PAD_ID)
+        self.rnn = nn.GRU(embedding_dim, hidden_size, batch_first=True)
+        self.output = nn.Linear(hidden_size, 1)
+
+    def forward(self, ids, lengths):
+        states, _ = self.rnn(self.embedding(ids))
+        last = states[torch.arange(ids.size(0), device=ids.device), lengths.to(ids.device) - 1]
+        return self.output(last).squeeze(-1)
