@@ -42,6 +42,14 @@ With the same 256-token windows and update budget, the bidirectional LSTM reache
 
 [Executed notebook](05_Bidirectional_LSTM.ipynb) · [Paired IMDb predictions](Artifacts/session05_bidirectional_lstm/paired_validation_predictions.csv) · [Session report](PROJECT_REPORT.md#session-05--what-changes-when-the-model-reads-both-ways)
 
+## Session 06 · GRU and model selection
+
+The **GRU** led the recurrent models at **0.7953 validation macro F1**, ahead of the bidirectional LSTM at **0.7827**. TF–IDF led the full five-model comparison at **0.8663**. I selected the epoch 3 GRU as the recurrent candidate for the transfer test.
+
+![GRU training curves and validation macro F1 for all five IMDb models](Artifacts/session06_gru/validation_comparison.png)
+
+[Executed notebook](06_GRU_and_Model_Selection.ipynb) · [Five-model comparison](Artifacts/session06_gru/five_model_comparison.csv) · [Frozen selection](Artifacts/session06_gru/selection.json) · [Session report](PROJECT_REPORT.md#session-06--which-recurrent-model-should-carry-forward)
+
 ## Reproduce Session 01
 
 1. From this directory, install the notebook dependencies into your Python environment with `python -m pip install -r requirements.txt`.
@@ -65,3 +73,7 @@ Keep the IMDb archive and Session 01–03 artifacts in place, then run all cells
 ## Reproduce Session 05
 
 Keep the IMDb archive and Session 01 and 04 artifacts in place, then run all cells in `05_Bidirectional_LSTM.ipynb` from the project directory. The notebook trains three CPU epochs and replays the Session 04 checkpoint on the same validation IDs. It writes the selected bidirectional checkpoint, paired predictions, length comparisons, and fixed review scores to `Artifacts/session05_bidirectional_lstm/`.
+
+## Reproduce Session 06
+
+Keep the IMDb archive and Session 01–05 artifacts in place, then run all cells in `06_GRU_and_Model_Selection.ipynb` from the project directory. The notebook trains three CPU epochs, replays all five model files, and measures latency from raw review text. It writes the GRU checkpoint, paired validation predictions, comparison table, and model selection to `Artifacts/session06_gru/`.

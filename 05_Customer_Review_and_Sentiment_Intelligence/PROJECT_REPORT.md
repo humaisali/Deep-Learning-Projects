@@ -126,3 +126,25 @@ The bidirectional model’s macro F1 rose from **0.7781 to 0.8059** on reviews o
 The bidirectional LSTM corrected the fixed positive negation review, lowering its negative score from **84.56% to 43.24%**. Both LSTMs correctly classified the mixed-opinion and late-reversal reviews. The bidirectional LSTM scored the word-order probes **91.00%** and **96.64%** negative, so both still crossed the threshold. I also saved the biggest score disagreement in each direction where only one model was correct. [Fixed cases, probes and disagreements](Artifacts/session05_bidirectional_lstm/review_examples.json)
 
 The same 312-token review from Session 01 ends its retained window with praise for the music. The 56 discarded tokens include the writer’s original closing criticism about the editing. The reverse pass starts at token 256 and reads toward the first token, so it begins with the retained praise. The notebook prints the full cutoff and the original closing words. [Truncation example](Artifacts/session05_bidirectional_lstm/review_examples.json)
+
+## Session 06 · Which recurrent model should carry forward?
+
+I trained a forward GRU with a 32-value embedding and 32-value hidden state at the same 1,866-update budget as the other recurrent models. I used the frozen 19,902 fitting reviews and the same first 256 tokens. I reloaded all five model files to score the same 4,975 validation reviews. I ranked the recurrent models by macro F1, with median raw-review CPU latency reserved for an exact tie. [Executed notebook](06_GRU_and_Model_Selection.ipynb)
+
+| Model | Macro F1 | Negative precision | Negative recall | Trainable scalars | Median CPU latency |
+|---|---:|---:|---:|---:|---:|
+| TF–IDF + logistic regression | 0.8663 | 87.24% | 85.73% | 20,001 | 1.10 ms |
+| Vanilla RNN | 0.7106 | 71.95% | 68.84% | 642,209 | 2.91 ms |
+| Forward LSTM | 0.7602 | 80.29% | 69.13% | 648,545 | 1.46 ms |
+| Bidirectional LSTM | 0.7827 | 86.71% | 67.31% | 646,497 | 1.94 ms |
+| GRU | 0.7953 | 89.23% | 67.75% | 646,433 | 7.12 ms |
+
+The median times cover one raw review through its negative score on this CPU, measured on the same 48 reviews after an eight-review warm-up. This includes preprocessing. The TF–IDF scalar count covers the fitted logistic coefficients and intercept. The comparison file also records model file sizes and 90th-percentile latency. [Comparison table](Artifacts/session06_gru/five_model_comparison.csv) · [Confusion counts and per-class results](Artifacts/session06_gru/metrics.json)
+
+### Why the GRU carries forward
+
+The GRU improved from **0.6917** to **0.7720** to **0.7953** macro F1 in about three minutes of CPU training. At the shared threshold it caught **1,681 of 2,481** negatives and flagged **203 of 2,494** positives. Compared with the bidirectional LSTM, it caught 11 more negatives and made 53 fewer false flags. The GRU took first place among the recurrent models by macro F1 and had the highest measured median latency. TF–IDF retained the highest overall macro F1 and negative recall. The comparison uses one matched training seed, 42. I kept the original run budget for each recurrent architecture. [Training history](Artifacts/session06_gru/training_history.csv) · [Paired validation predictions](Artifacts/session06_gru/five_model_validation_predictions.csv) · [Epoch 3 GRU checkpoint](Artifacts/session06_gru/best.pt)
+
+The GRU correctly classified the mixed-opinion and late-reversal reviews and missed the fixed negation case. It scored the two word-order probes **56.05%** and **71.85%** negative, so both crossed the shared threshold. I recomputed one reset and update gate calculation from the checkpoint and confirmed that the short review’s score was stable when padded in a batch. [Fixed reviews, gate trace and padding check](Artifacts/session06_gru/review_examples.json)
+
+I froze the five model files, the split and preprocessing fingerprints, and the 0.50 decision rule. The Session 07 recipe specifies all five models for official IMDb and pairs TF–IDF with the GRU for Amazon All Beauty. It records the rating mapping, duplicate and overlap rules, and seeded 5,000-review sampling cap before those scores are computed. [Frozen selection and benchmark recipe](Artifacts/session06_gru/selection.json)
