@@ -3,3 +3,7 @@ Artifacts/session01_imdb_audit/split_manifest.csv -text
 Artifacts/session01_imdb_audit/vocabulary.json -text
 Artifacts/session01_imdb_audit/tokenizer.json -text
 Artifacts/session01_imdb_audit/review_trace.json -text
+
+# Preserve the pinned Session 07 inputs.
+Artifacts/session07_locked_benchmark/amazon_sample_manifest.csv -text
+Artifacts/session07_locked_benchmark/benchmark_lock.json -text

@@ -1,0 +1,31 @@
+{
+  "selection_path": "Artifacts/session06_gru/selection.json",
+  "selection_sha256_lf": "457e3f0f36960bea915896d137e9e5f0412d4e75a143b4ce80ac2bc2cf749b91",
+  "imdb_manifest_sha256": "ac7275038aaf3f718fe0077e4320cf7cf1ea557ea15d768cf6a9ca7d82dfb0e8",
+  "amazon_source": {
+    "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/All_Beauty.jsonl?download=true",
+    "path": "Dataset/All_Beauty.jsonl",
+    "sha256": "36ca7c48440a8247b2dca0174d095238422b506a8a80c114dca722b7715f1c94"
+  },
+  "amazon_sample": {
+    "manifest": "Artifacts/session07_locked_benchmark/amazon_sample_manifest.csv",
+    "sha256": "3c4c77ecccce70034c6f5dcd7107f1628f148ab9e9781efe43f4ea23943547e6",
+    "size": 5000,
+    "seed": 42,
+    "label_counts": {
+      "negative": 1201,
+      "positive": 3799
+    },
+    "audit": {
+      "source_rows": 701528,
+      "excluded_three_star": 56307,
+      "excluded_other_rating": 0,
+      "excluded_missing_text": 0,
+      "excluded_empty_normalized": 696,
+      "excluded_imdb_overlap": 0,
+      "excluded_conflicting_label_rows": 16840,
+      "excluded_duplicate_same_label_rows": 42155,
+      "eligible_unique_rows": 585530
+    }
+  }
+}
