@@ -1,0 +1,105 @@
+{
+  "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+  "split_manifest_sha256": "ac7275038aaf3f718fe0077e4320cf7cf1ea557ea15d768cf6a9ca7d82dfb0e8",
+  "tokenizer_config_sha256": "87a0cd55cda12c53c4926f593818af5dfc8cd6331a6a295835cee8edc8c5269a",
+  "vocabulary_sha256": "e0dad8e5168ffde30fac3ae8d297f23d9e0434d09404499f48cdca1d8435d034",
+  "decision": {
+    "negative_label": "negative",
+    "positive_label": "positive",
+    "negative_threshold_inclusive": 0.5,
+    "max_tokens": 256,
+    "window": "keep first tokens"
+  },
+  "selected_recurrent_model": "gru",
+  "selection_rule": "highest validation macro F1 among recurrent models; lower median raw-review CPU latency breaks an exact tie",
+  "validation_macro_f1": 0.7953147288443415,
+  "matching_training_seed": 42,
+  "additional_seeds": [],
+  "models": {
+    "tfidf": {
+      "path": "Artifacts/session02_tfidf_baseline/tfidf_logistic.joblib",
+      "sha256": "cf175e2198c0650bd552a470575351f07f77d0dad1701f1853b99307d2c2bc64"
+    },
+    "vanilla_rnn": {
+      "path": "Artifacts/session03_vanilla_rnn/best.pt",
+      "sha256": "1fe4b9704a8077aeaec37098d9e664e0e13ac50d68a96782b1553e3676c379c0",
+      "epoch": 3,
+      "model_config": {
+        "vocab_size": 20002,
+        "embedding_dim": 32,
+        "hidden_size": 32
+      }
+    },
+    "lstm": {
+      "path": "Artifacts/session04_lstm/best.pt",
+      "sha256": "6a7d06a72c17fb625bea401cf937e71948a83638b025f4372dbd8c22a4550f5a",
+      "epoch": 2,
+      "model_config": {
+        "vocab_size": 20002,
+        "embedding_dim": 32,
+        "hidden_size": 32
+      }
+    },
+    "bidirectional_lstm": {
+      "path": "Artifacts/session05_bidirectional_lstm/best.pt",
+      "sha256": "ab7c347ea2b37c5e7d3c50a45a896bf03ef10ea90d23d919913a9479a21cc7ec",
+      "epoch": 3,
+      "model_config": {
+        "vocab_size": 20002,
+        "embedding_dim": 32,
+        "hidden_size_per_direction": 16
+      }
+    },
+    "gru": {
+      "path": "Artifacts/session06_gru/best.pt",
+      "sha256": "3df4e5a16ce70a2d9885c73c2cbc882caee890b12fd9ed4aecbddbc21ddee7c2",
+      "epoch": 3,
+      "model_config": {
+        "vocab_size": 20002,
+        "embedding_dim": 32,
+        "hidden_size": 32
+      }
+    }
+  },
+  "imdb": {
+    "manifest": "Artifacts/session01_imdb_audit/split_manifest.csv",
+    "assignment": "test",
+    "models": [
+      "tfidf",
+      "vanilla_rnn",
+      "lstm",
+      "bidirectional_lstm",
+      "gru"
+    ],
+    "overlap_free_filter": "overlap_original_train_test == false"
+  },
+  "amazon": {
+    "dataset": "Amazon Reviews 2023",
+    "category": "All_Beauty",
+    "source": "https://amazon-reviews-2023.github.io/",
+    "text_field": "text",
+    "label_field": "rating",
+    "negative_ratings": [
+      1,
+      2
+    ],
+    "positive_ratings": [
+      4,
+      5
+    ],
+    "exclude_ratings": [
+      3
+    ],
+    "exclude_empty_normalized_reviews": true,
+    "overlap_rule": "exclude normalized text present in IMDb",
+    "duplicate_rule": "drop conflicting-label text groups; retain earliest source row for each remaining normalized text",
+    "stable_id": "source-file row number; record source revision or digest",
+    "sample_limit": 5000,
+    "sample_seed": 42,
+    "sampling_rule": "sort eligible rows by source row number, then Python random.Random(seed).sample without replacement",
+    "models": [
+      "tfidf",
+      "gru"
+    ]
+  }
+}
