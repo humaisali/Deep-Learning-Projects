@@ -26,3 +26,18 @@ class VanillaRNN(nn.Module):
         states, _ = self.rnn(self.embedding(ids))
         last = states[torch.arange(ids.size(0), device=ids.device), lengths.to(ids.device) - 1]
         return self.output(last).squeeze(-1)
+
+
+class ReviewLSTM(nn.Module):
+    """Predict sentiment at the last real token with a single forward LSTM."""
+
+    def __init__(self, vocab_size, embedding_dim, hidden_size):
+        super().__init__()
+        self.embedding = nn.Embedding(vocab_size, embedding_dim, padding_idx=PAD_ID)
+        self.rnn = nn.LSTM(embedding_dim, hidden_size, batch_first=True)
+        self.output = nn.Linear(hidden_size, 1)
+
+    def forward(self, ids, lengths):
+        states, _ = self.rnn(self.embedding(ids))
+        last = states[torch.arange(ids.size(0), device=ids.device), lengths.to(ids.device) - 1]
+        return self.output(last).squeeze(-1)
