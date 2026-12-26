@@ -1,0 +1,393 @@
+{
+  "review_cases": [
+    {
+      "case": "TF–IDF alone matches label",
+      "review_id": "All_Beauty:155588",
+      "source_row": 155588,
+      "rating": 1,
+      "rating_label": "negative",
+      "full_tokens": 163,
+      "retained_tokens": 163,
+      "raw_opening": "If you want your hair to look like dead spaghetti, go for it.  I couldn't stop using this stuff and the matching conditioner fast enough.  A",
+      "opening_tokens_and_recurrent_ids": [
+        [
+          "if",
+          53
+        ],
+        [
+          "you",
+          28
+        ],
+        [
+          "want",
+          194
+        ],
+        [
+          "your",
+          141
+        ],
+        [
+          "hair",
+          1204
+        ],
+        [
+          "to",
+          8
+        ],
+        [
+          "look",
+          178
+        ],
+        [
+          "like",
+          44
+        ],
+        [
+          "dead",
+          365
+        ],
+        [
+          "spaghetti",
+          7101
+        ],
+        [
+          ",",
+          4
+        ],
+        [
+          "go",
+          150
+        ]
+      ],
+      "retained_ending": "' but we're fair - trade ! ' yay for you . i'm out .",
+      "contrast_excerpt": "run - around ) , but without beautiful curls treatments and activators ,",
+      "first_discarded_tokens": "",
+      "original_ending_when_truncated": "",
+      "star_phrase_in_retained_text": null,
+      "recurrent_unknown_token_examples": [
+        "conditioner",
+        "alaffia",
+        "discontinued",
+        "conditioning",
+        "weighing",
+        "shampoo",
+        "curls",
+        "treatments"
+      ],
+      "tfidf_negative_score": 0.688815402467272,
+      "tfidf_prediction": "negative",
+      "gru_negative_score": 0.07170101255178452,
+      "gru_prediction": "positive"
+    },
+    {
+      "case": "GRU alone matches label",
+      "review_id": "All_Beauty:605757",
+      "source_row": 605757,
+      "rating": 5,
+      "rating_label": "positive",
+      "full_tokens": 159,
+      "retained_tokens": 159,
+      "raw_opening": "I have gorgeous hair, when it is styled. I have long curly/wavy hair that does not have a pretty curl pattern — usually dries frizzy with so",
+      "opening_tokens_and_recurrent_ids": [
+        [
+          "i",
+          12
+        ],
+        [
+          "have",
+          31
+        ],
+        [
+          "gorgeous",
+          1472
+        ],
+        [
+          "hair",
+          1204
+        ],
+        [
+          ",",
+          4
+        ],
+        [
+          "when",
+          59
+        ],
+        [
+          "it",
+          11
+        ],
+        [
+          "is",
+          9
+        ],
+        [
+          "styled",
+          10952
+        ],
+        [
+          ".",
+          3
+        ],
+        [
+          "i",
+          12
+        ],
+        [
+          "have",
+          31
+        ]
+      ],
+      "retained_ending": "have them in , i did not find them comfortable enough to sleep in .",
+      "contrast_excerpt": "is a learning curve there but very very worth it . although these",
+      "first_discarded_tokens": "",
+      "original_ending_when_truncated": "",
+      "star_phrase_in_retained_text": null,
+      "recurrent_unknown_token_examples": [
+        "wavy",
+        "—",
+        "dries",
+        "frizzy",
+        "curls",
+        "curling",
+        "rods"
+      ],
+      "tfidf_negative_score": 0.7554789765117255,
+      "tfidf_prediction": "negative",
+      "gru_negative_score": 0.128925159573555,
+      "gru_prediction": "positive"
+    },
+    {
+      "case": "Both miss truncated low-rating review",
+      "review_id": "All_Beauty:299534",
+      "source_row": 299534,
+      "rating": 1,
+      "rating_label": "negative",
+      "full_tokens": 257,
+      "retained_tokens": 256,
+      "raw_opening": "Product description for &#34;The Outlaw&#34; scent is as such: &#34;The pure scent of the old west, with the scents of cedar, spices, musk a",
+      "opening_tokens_and_recurrent_ids": [
+        [
+          "product",
+          2161
+        ],
+        [
+          "description",
+          2743
+        ],
+        [
+          "for",
+          19
+        ],
+        [
+          "\"",
+          16
+        ],
+        [
+          "the",
+          2
+        ],
+        [
+          "outlaw",
+          8658
+        ],
+        [
+          "\"",
+          16
+        ],
+        [
+          "scent",
+          19170
+        ],
+        [
+          "is",
+          9
+        ],
+        [
+          "as",
+          18
+        ],
+        [
+          "such",
+          151
+        ],
+        [
+          ":",
+          80
+        ]
+      ],
+      "retained_ending": "the job of conditioning very well but the scent is a real turn - off",
+      "contrast_excerpt": "it's \" mint eucalyptus \" but when you get it home and smell",
+      "first_discarded_tokens": ".",
+      "original_ending_when_truncated": "job of conditioning very well but the scent is a real turn - off .",
+      "star_phrase_in_retained_text": null,
+      "recurrent_unknown_token_examples": [
+        "scents",
+        "cedar",
+        "spices",
+        "musk",
+        "sandalwood",
+        "balm",
+        "flowery",
+        "fragrance"
+      ],
+      "tfidf_negative_score": 0.46676847181098235,
+      "tfidf_prediction": "positive",
+      "gru_negative_score": 0.14133287966251373,
+      "gru_prediction": "positive"
+    },
+    {
+      "case": "Both flag positive-rated contrast review",
+      "review_id": "All_Beauty:127024",
+      "source_row": 127024,
+      "rating": 4,
+      "rating_label": "positive",
+      "full_tokens": 107,
+      "retained_tokens": 107,
+      "raw_opening": "HWASHIN 3.4-oz plastic spray bottles, 12 pk<br /><br />I use this for various stuff - cooking oils, essential oils, alcohol. The bottle is g",
+      "opening_tokens_and_recurrent_ids": [
+        [
+          "hwashin",
+          1
+        ],
+        [
+          "3",
+          352
+        ],
+        [
+          ".",
+          3
+        ],
+        [
+          "4",
+          480
+        ],
+        [
+          "-",
+          15
+        ],
+        [
+          "oz",
+          4394
+        ],
+        [
+          "plastic",
+          3134
+        ],
+        [
+          "spray",
+          10073
+        ],
+        [
+          "bottles",
+          14216
+        ],
+        [
+          ",",
+          4
+        ],
+        [
+          "12",
+          1694
+        ],
+        [
+          "pk",
+          1
+        ]
+      ],
+      "retained_ending": "dilute my cooking oils so i'm fine with getting just streams instead of mists .",
+      "contrast_excerpt": "the bottle is good quality but i don't like the spray head .",
+      "first_discarded_tokens": "",
+      "original_ending_when_truncated": "",
+      "star_phrase_in_retained_text": null,
+      "recurrent_unknown_token_examples": [
+        "hwashin",
+        "pk",
+        "oils",
+        "dilute",
+        "streams",
+        "mists"
+      ],
+      "tfidf_negative_score": 0.7096832633460095,
+      "tfidf_prediction": "negative",
+      "gru_negative_score": 0.9399374723434448,
+      "gru_prediction": "negative"
+    },
+    {
+      "case": "Error with explicit star phrase",
+      "review_id": "All_Beauty:103491",
+      "source_row": 103491,
+      "rating": 4,
+      "rating_label": "positive",
+      "full_tokens": 276,
+      "retained_tokens": 256,
+      "raw_opening": "I think these take more patience to use than I have.<br /><br />They're not HARD to use. I don't know why the other reviewers are having so ",
+      "opening_tokens_and_recurrent_ids": [
+        [
+          "i",
+          12
+        ],
+        [
+          "think",
+          111
+        ],
+        [
+          "these",
+          144
+        ],
+        [
+          "take",
+          202
+        ],
+        [
+          "more",
+          60
+        ],
+        [
+          "patience",
+          5338
+        ],
+        [
+          "to",
+          8
+        ],
+        [
+          "use",
+          368
+        ],
+        [
+          "than",
+          82
+        ],
+        [
+          "i",
+          12
+        ],
+        [
+          "have",
+          31
+        ],
+        [
+          ".",
+          3
+        ]
+      ],
+      "retained_ending": "because it wasn't extremely robust ) . any problems with figuring out how to use",
+      "contrast_excerpt": "to look exactly right . but i'm nearly 50 with extremely long thick",
+      "first_discarded_tokens": "this product say more about the user than the product itself . recommended for patient and",
+      "original_ending_when_truncated": "the user than the product itself . recommended for patient and cool young people .",
+      "star_phrase_in_retained_text": "four stars",
+      "recurrent_unknown_token_examples": [
+        "tailed",
+        "comb",
+        "barrette",
+        "durable"
+      ],
+      "tfidf_negative_score": 0.706562439849182,
+      "tfidf_prediction": "negative",
+      "gru_negative_score": 0.08856359124183655,
+      "gru_prediction": "positive"
+    }
+  ],
+  "negative_threshold": 0.5
+}
