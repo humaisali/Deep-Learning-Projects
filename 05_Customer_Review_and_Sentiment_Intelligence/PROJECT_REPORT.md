@@ -71,3 +71,37 @@ TF–IDF scored both word-order probes **88.66% negative**. The RNN assigned **7
 ### What carries into the LSTM comparison?
 
 Before training, I recomputed two tanh hidden-state updates from the initialized weights and checked them against PyTorch. After training, scoring the same 11-token review alone and in a 111-token-wide padded batch changed its logit by about **7.5 × 10⁻⁸**. The classifier reads the state at the true final token. By epoch 3, gradient clipping activated on **429 of 622** updates. In Session 04 I’ll use the controlled memory task to measure how the training signal changes as a cue moves farther from the final prediction. [Hidden-state and padding checks](Artifacts/session03_vanilla_rnn/review_examples.json) · [Learning curves](Artifacts/session03_vanilla_rnn/learning_curves.png)
+
+## Session 04 · How far back does the gradient reach?
+
+### Cue recall and gradients
+
+I put the class cue first and varied the distractor count from 0 to 128. Each distractor sequence was presented with both cue labels. Each model trained on the same 640 batches, and I evaluated 256 balanced sequences per distance. Both reached **100% cue accuracy at every tested distance**. The two accuracy lines overlap in the figure. [Executed notebook](04_LSTM_and_Gradient_Flow.ipynb) · [Distance summary](Artifacts/session04_lstm/memory_by_distance.csv)
+
+I measured the median L2 norm of the loss gradient at the first token’s embedding. At initialization, the gradient at 128 distractors was **6.68 × 10⁻⁴²** for the vanilla RNN and **8.19 × 10⁻²⁶** for the LSTM. After training, the LSTM retained a larger measured gradient at longer distances in this run.
+
+| Distractors after cue | Vanilla RNN, trained | LSTM, trained |
+|---:|---:|---:|
+| 0 | 4.42 × 10⁻⁴ | 6.84 × 10⁻⁴ |
+| 16 | 1.14 × 10⁻²⁰ | 3.09 × 10⁻⁹ |
+| 64 | 0 in float32 | 5.67 × 10⁻¹² |
+| 128 | 0 in float32 | 1.11 × 10⁻¹⁴ |
+
+The trained RNN predicted the cue correctly even where its measured gradient rounded to zero. A gradient of the loss measures how a small change would affect the loss at the current weights. Cue accuracy measures what the model can already recall. I use this one-seed exercise to study the dynamics and the separate IMDb experiment to measure review classification. [Gradient plot](Artifacts/session04_lstm/memory_gradients.png) · [Per-example measurements](Artifacts/session04_lstm/memory_gradient_samples.csv)
+
+### IMDb at the same update budget
+
+I used the frozen 19,902 fitting and 4,975 validation reviews, the 256-token window, and the same 32-value embedding and hidden widths. The LSTM has **648,545** parameters and the vanilla RNN has **642,209**. The LSTM’s three epochs took about **55 seconds** of CPU updates. Validation macro F1 was **0.6934**, **0.7602**, and **0.7515**. I saved epoch 2 by the same validation rule as Session 03. [Learning curves](Artifacts/session04_lstm/imdb_learning_curves.png) · [Training history](Artifacts/session04_lstm/training_history.csv) · [Checkpoint](Artifacts/session04_lstm/best.pt)
+
+| Model | Macro F1 | Accuracy | Negative precision | Negative recall |
+|---|---:|---:|---:|---:|
+| Vanilla RNN | 0.7106 | 71.08% | 71.95% | 68.84% |
+| LSTM | 0.7602 | 76.14% | 80.29% | 69.13% |
+
+The LSTM caught **1,715 of 2,481** negatives, seven more than the RNN, and reduced false flags on positive reviews from **666 to 421**. The LSTM alone was correct on 665 reviews and the RNN alone on 413. At batch size one, median CPU forward times on the same 48 pre-encoded reviews were 1.05 ms for the LSTM and 2.45 ms for the RNN on this machine. TF–IDF’s Session 02 macro F1 of 0.8663 remains the highest of the three models evaluated so far. [Metrics and timing scope](Artifacts/session04_lstm/metrics.json) · [Paired predictions](Artifacts/session04_lstm/paired_validation_predictions.csv)
+
+### What the gates did on one review
+
+At the second token of the mixed-opinion review, the forget gate retained −0.0655 of the previous cell value and the input gate wrote −0.0603 into that coordinate. Their sum produced a cell value of −0.1257. Applying tanh and the 0.614 output gate gave a hidden value of −0.0768, which matched PyTorch. Padding changed the short review’s logit by about 1.2 × 10⁻⁷. Clipping activated on 445 of 622 IMDb updates in the selected epoch. [Gate and padding trace](Artifacts/session04_lstm/review_examples.json) · [Pre-clipping update norms](Artifacts/session04_lstm/imdb_update_gradients.csv)
+
+The LSTM assigned negative scores of **54.79%** and **62.34%** to the word-order probes. Both still crossed the negative threshold. It classified the late-reversal review correctly and missed the fixed negation case that the vanilla RNN got right. I’ll reuse these cases when I test whether a bidirectional LSTM handles them differently. [Probe scores and fixed cases](Artifacts/session04_lstm/review_examples.json)

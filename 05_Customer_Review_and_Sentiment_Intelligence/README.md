@@ -26,6 +26,14 @@ On the same 4,975 validation reviews, the vanilla RNN reached **0.7106 macro F1*
 
 [Executed notebook](03_Vanilla_RNN.ipynb) · [Paired validation predictions](Artifacts/session03_vanilla_rnn/paired_validation_predictions.csv) · [Session report](PROJECT_REPORT.md#session-03--what-did-word-order-change)
 
+## Session 04 · LSTM and gradient flow
+
+Both models recalled the synthetic cue at every tested distance. After training, the vanilla RNN’s measured cue gradient reached zero in float32 at 64 distractors. The LSTM still showed a gradient at 128. On the same IMDb validation reviews and update budget, the LSTM reached **0.7602 macro F1** and the vanilla RNN reached **0.7106**.
+
+![Cue gradients by distractor count before and after training, alongside cue recall](Artifacts/session04_lstm/memory_gradients.png)
+
+[Executed notebook](04_LSTM_and_Gradient_Flow.ipynb) · [Paired IMDb predictions](Artifacts/session04_lstm/paired_validation_predictions.csv) · [Session report](PROJECT_REPORT.md#session-04--how-far-back-does-the-gradient-reach)
+
 ## Reproduce Session 01
 
 1. From this directory, install the notebook dependencies into your Python environment with `python -m pip install -r requirements.txt`.
@@ -41,3 +49,7 @@ Install the updated `requirements.txt` in the notebook environment and keep the 
 ## Reproduce Session 03
 
 Keep the IMDb archive and Session 01–02 artifacts in place, then run all cells in `03_Vanilla_RNN.ipynb` from the project directory. The notebook trains three CPU epochs and writes the best validation checkpoint, learning curves, paired predictions, and worked examples to `Artifacts/session03_vanilla_rnn/`. The checkpoint uses the Session 01 vocabulary and the model class in `sentiment_rnn.py`.
+
+## Reproduce Session 04
+
+Keep the IMDb archive and Session 01–03 artifacts in place, then run all cells in `04_LSTM_and_Gradient_Flow.ipynb` from the project directory. The notebook trains both models on seeded cue sequences and trains the LSTM on IMDb using the Session 03 update budget. It writes the memory results, best IMDb checkpoint, paired predictions, and gate trace to `Artifacts/session04_lstm/`.
