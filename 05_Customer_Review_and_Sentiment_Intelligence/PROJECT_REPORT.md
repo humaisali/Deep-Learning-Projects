@@ -105,3 +105,24 @@ The LSTM caught **1,715 of 2,481** negatives, seven more than the RNN, and reduc
 At the second token of the mixed-opinion review, the forget gate retained −0.0655 of the previous cell value and the input gate wrote −0.0603 into that coordinate. Their sum produced a cell value of −0.1257. Applying tanh and the 0.614 output gate gave a hidden value of −0.0768, which matched PyTorch. Padding changed the short review’s logit by about 1.2 × 10⁻⁷. Clipping activated on 445 of 622 IMDb updates in the selected epoch. [Gate and padding trace](Artifacts/session04_lstm/review_examples.json) · [Pre-clipping update norms](Artifacts/session04_lstm/imdb_update_gradients.csv)
 
 The LSTM assigned negative scores of **54.79%** and **62.34%** to the word-order probes. Both still crossed the negative threshold. It classified the late-reversal review correctly and missed the fixed negation case that the vanilla RNN got right. I’ll reuse these cases when I test whether a bidirectional LSTM handles them differently. [Probe scores and fixed cases](Artifacts/session04_lstm/review_examples.json)
+
+## Session 05 · What changes when the model reads both ways?
+
+I used the frozen 19,902 fitting and 4,975 validation reviews, the Session 01 vocabulary, and the first 256 tokens. I split the LSTM’s 32-value representation into 16 forward and 16 reverse values. Packing lets the reverse pass start at the last real token even in a padded batch. I checked that the concatenated terminal states match the forward state at the last token and the reverse state at the first token. The update budget and checkpoint rule match Session 04. [Executed notebook](05_Bidirectional_LSTM.ipynb)
+
+### IMDb validation
+
+| Model | Macro F1 | Accuracy | Negative precision | Negative recall | Trainable parameters |
+|---|---:|---:|---:|---:|---:|
+| Forward LSTM | 0.7602 | 76.14% | 80.29% | 69.13% | 648,545 |
+| Bidirectional LSTM | 0.7827 | 78.55% | 86.71% | 67.31% | 646,497 |
+
+I saved epoch 3 after 1,866 updates. Validation macro F1 rose from **0.6581** to **0.7570** to **0.7827**. The three epochs took about **7 minutes 44 seconds** of CPU updates. At the shared decision threshold, the bidirectional model made 165 fewer false flags on positive reviews and caught 45 fewer negatives. It alone was correct on 529 reviews, and the forward model alone was correct on 409. [Checkpoint](Artifacts/session05_bidirectional_lstm/best.pt) · [Training history](Artifacts/session05_bidirectional_lstm/training_history.csv) · [Paired predictions](Artifacts/session05_bidirectional_lstm/paired_validation_predictions.csv)
+
+The bidirectional model’s macro F1 rose from **0.7781 to 0.8059** on reviews of 129 to 256 tokens and from **0.7198 to 0.7324** on reviews longer than 256 tokens. In windows containing “but,” it rose from **0.7519 to 0.7675**. These slices compare outcomes on the same reviews. On 48 pre-encoded reviews, the warmed-up median batch-one CPU forward pass took **1.58 ms** for the forward model and **1.68 ms** for the bidirectional model with packing. [Validation slices](Artifacts/session05_bidirectional_lstm/validation_slices.csv) · [Metrics and timing setup](Artifacts/session05_bidirectional_lstm/metrics.json)
+
+### Fixed reviews and the missing ending
+
+The bidirectional LSTM corrected the fixed positive negation review, lowering its negative score from **84.56% to 43.24%**. Both LSTMs correctly classified the mixed-opinion and late-reversal reviews. The bidirectional LSTM scored the word-order probes **91.00%** and **96.64%** negative, so both still crossed the threshold. I also saved the biggest score disagreement in each direction where only one model was correct. [Fixed cases, probes and disagreements](Artifacts/session05_bidirectional_lstm/review_examples.json)
+
+The same 312-token review from Session 01 ends its retained window with praise for the music. The 56 discarded tokens include the writer’s original closing criticism about the editing. The reverse pass starts at token 256 and reads toward the first token, so it begins with the retained praise. The notebook prints the full cutoff and the original closing words. [Truncation example](Artifacts/session05_bidirectional_lstm/review_examples.json)

@@ -34,6 +34,14 @@ Both models recalled the synthetic cue at every tested distance. After training,
 
 [Executed notebook](04_LSTM_and_Gradient_Flow.ipynb) · [Paired IMDb predictions](Artifacts/session04_lstm/paired_validation_predictions.csv) · [Session report](PROJECT_REPORT.md#session-04--how-far-back-does-the-gradient-reach)
 
+## Session 05 · A bidirectional LSTM
+
+With the same 256-token windows and update budget, the bidirectional LSTM reached **0.7827 macro F1** on the frozen IMDb validation split. The forward LSTM reached **0.7602**. At the shared threshold, the bidirectional model made **165 fewer false flags** on positive reviews and caught **45 fewer negatives**. It also corrected the fixed negation case.
+
+![Validation loss and macro F1 for the forward and bidirectional LSTMs](Artifacts/session05_bidirectional_lstm/imdb_learning_curves.png)
+
+[Executed notebook](05_Bidirectional_LSTM.ipynb) · [Paired IMDb predictions](Artifacts/session05_bidirectional_lstm/paired_validation_predictions.csv) · [Session report](PROJECT_REPORT.md#session-05--what-changes-when-the-model-reads-both-ways)
+
 ## Reproduce Session 01
 
 1. From this directory, install the notebook dependencies into your Python environment with `python -m pip install -r requirements.txt`.
@@ -53,3 +61,7 @@ Keep the IMDb archive and Session 01–02 artifacts in place, then run all cells
 ## Reproduce Session 04
 
 Keep the IMDb archive and Session 01–03 artifacts in place, then run all cells in `04_LSTM_and_Gradient_Flow.ipynb` from the project directory. The notebook trains both models on seeded cue sequences and trains the LSTM on IMDb using the Session 03 update budget. It writes the memory results, best IMDb checkpoint, paired predictions, and gate trace to `Artifacts/session04_lstm/`.
+
+## Reproduce Session 05
+
+Keep the IMDb archive and Session 01 and 04 artifacts in place, then run all cells in `05_Bidirectional_LSTM.ipynb` from the project directory. The notebook trains three CPU epochs and replays the Session 04 checkpoint on the same validation IDs. It writes the selected bidirectional checkpoint, paired predictions, length comparisons, and fixed review scores to `Artifacts/session05_bidirectional_lstm/`.
