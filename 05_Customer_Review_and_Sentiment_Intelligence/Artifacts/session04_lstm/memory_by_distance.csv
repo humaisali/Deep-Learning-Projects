@@ -1,0 +1,33 @@
+model,phase,distance,accuracy,median_cue_gradient,zero_gradients
+LSTM,After training,0,1.0,0.0006842378170650255,0
+LSTM,After training,1,1.0,5.421661882413656e-05,0
+LSTM,After training,4,1.0,6.410239241278743e-07,0
+LSTM,After training,8,1.0,4.749624817167288e-08,0
+LSTM,After training,16,1.0,3.0891161717042178e-09,0
+LSTM,After training,32,1.0,1.780023665313638e-10,0
+LSTM,After training,64,1.0,5.669211136716135e-12,0
+LSTM,After training,128,1.0,1.1101245670866323e-14,0
+LSTM,At initialization,0,0.5,0.03473167620583592,0
+LSTM,At initialization,1,0.5,0.017893808843559764,0
+LSTM,At initialization,4,0.5,0.003336756031313946,0
+LSTM,At initialization,8,0.5,0.0005260170511674587,0
+LSTM,At initialization,16,0.5,1.6122651904710592e-05,0
+LSTM,At initialization,32,0.5,1.6336628643774732e-08,0
+LSTM,At initialization,64,0.5,2.6339652559186013e-14,0
+LSTM,At initialization,128,0.5,8.185324035222966e-26,0
+Vanilla RNN,After training,0,1.0,0.00044227907694996394,0
+Vanilla RNN,After training,1,1.0,2.4316934620420115e-05,0
+Vanilla RNN,After training,4,1.0,1.2408602943913344e-08,0
+Vanilla RNN,After training,8,1.0,1.422353536731527e-12,0
+Vanilla RNN,After training,16,1.0,1.135311291934589e-20,0
+Vanilla RNN,After training,32,1.0,2.5607818695578005e-36,0
+Vanilla RNN,After training,64,1.0,0.0,256
+Vanilla RNN,After training,128,1.0,0.0,256
+Vanilla RNN,At initialization,0,1.0,0.09968911919052775,0
+Vanilla RNN,At initialization,1,0.4140625,0.06362865925776709,0
+Vanilla RNN,At initialization,4,0.49609375,0.005233605069470744,0
+Vanilla RNN,At initialization,8,0.5,0.0001951629847271424,0
+Vanilla RNN,At initialization,16,0.5,6.696567800252576e-07,0
+Vanilla RNN,At initialization,32,0.5,4.912962703093342e-12,0
+Vanilla RNN,At initialization,64,0.5,7.03262215795506e-22,0
+Vanilla RNN,At initialization,128,0.5,6.68381994630658e-42,0

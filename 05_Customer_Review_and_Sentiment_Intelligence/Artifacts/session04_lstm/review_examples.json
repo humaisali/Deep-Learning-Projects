@@ -1,0 +1,84 @@
+{
+  "word_order_probe": [
+    {
+      "text": "I expected it to be bad, but it was good.",
+      "intended_label": "positive",
+      "tfidf_negative_score": 0.8866002717420738,
+      "rnn_negative_score": 0.7967477440834045,
+      "rnn_prediction": "negative",
+      "lstm_negative_score": 0.5479124784469604,
+      "lstm_prediction": "negative"
+    },
+    {
+      "text": "I expected it to be good, but it was bad.",
+      "intended_label": "negative",
+      "tfidf_negative_score": 0.8866002717420738,
+      "rnn_negative_score": 0.863555908203125,
+      "rnn_prediction": "negative",
+      "lstm_negative_score": 0.6234403252601624,
+      "lstm_prediction": "negative"
+    }
+  ],
+  "validation_cases": [
+    {
+      "case": "negation",
+      "review_id": "train/pos/500_9.txt",
+      "true_label": "positive",
+      "retained_tokens": 125,
+      "truncated": false,
+      "rnn_negative_score": 0.49753326,
+      "rnn_prediction": "positive",
+      "rnn_correct": true,
+      "lstm_negative_score": 0.8455603718757629,
+      "lstm_prediction": "negative",
+      "lstm_correct": false
+    },
+    {
+      "case": "mixed_opinions",
+      "review_id": "train/neg/138_4.txt",
+      "true_label": "negative",
+      "retained_tokens": 111,
+      "truncated": false,
+      "rnn_negative_score": 0.81552863,
+      "rnn_prediction": "negative",
+      "rnn_correct": true,
+      "lstm_negative_score": 0.8601183891296387,
+      "lstm_prediction": "negative",
+      "lstm_correct": true
+    },
+    {
+      "case": "late_reversal",
+      "review_id": "train/pos/3375_9.txt",
+      "true_label": "positive",
+      "retained_tokens": 169,
+      "truncated": false,
+      "rnn_negative_score": 0.18657653,
+      "rnn_prediction": "positive",
+      "rnn_correct": true,
+      "lstm_negative_score": 0.09264037013053894,
+      "lstm_prediction": "positive",
+      "lstm_correct": true
+    }
+  ],
+  "gate_trace": {
+    "review_id": "train/neg/138_4.txt",
+    "token_index_zero_based": 1,
+    "token_id": 58,
+    "hidden_coordinate": 0,
+    "input_gate": 0.48209598660469055,
+    "forget_gate": 0.5616466403007507,
+    "candidate": -0.1249781921505928,
+    "output_gate": 0.6140865683555603,
+    "previous_cell": -0.1165955662727356,
+    "retained": -0.06548550724983215,
+    "written": -0.06025148555636406,
+    "new_cell": -0.1257369965314865,
+    "new_hidden": -0.07680904120206833
+  },
+  "padding_check": {
+    "review_id": "train/neg/2331_1.txt",
+    "alone_logit": -1.0523492097854614,
+    "padded_logit": -1.052349328994751,
+    "absolute_difference": 1.1920928955078125e-07
+  }
+}

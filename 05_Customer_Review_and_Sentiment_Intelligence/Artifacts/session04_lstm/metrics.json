@@ -1,0 +1,197 @@
+{
+  "archive_sha256": "c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe",
+  "split_manifest_sha256": "ac7275038aaf3f718fe0077e4320cf7cf1ea557ea15d768cf6a9ca7d82dfb0e8",
+  "tokenizer_config_sha256": "87a0cd55cda12c53c4926f593818af5dfc8cd6331a6a295835cee8edc8c5269a",
+  "vocabulary_sha256": "e0dad8e5168ffde30fac3ae8d297f23d9e0434d09404499f48cdca1d8435d034",
+  "rnn_predictions_sha256": "ead839d97ba60aab524c9f4ea9d237b401a6f1eda60df4f1b6f827b9f309e591",
+  "fit_reviews": 19902,
+  "validation_reviews": 4975,
+  "max_tokens": 256,
+  "label_order": [
+    "negative",
+    "positive"
+  ],
+  "negative_threshold_inclusive": 0.5,
+  "training": {
+    "device": "cpu",
+    "torch_version": "2.13.0+cpu",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "threads": 2,
+    "seed": 42,
+    "epochs": 3,
+    "total_updates": 1866,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "gradient_clip": 1.0,
+    "checkpoint_rule": "highest validation macro F1, earliest tie"
+  },
+  "model": {
+    "vocab_size": 20002,
+    "embedding_dim": 32,
+    "hidden_size": 32,
+    "selected_epoch": 2,
+    "lstm_parameters": 648545,
+    "vanilla_rnn_parameters": 642209
+  },
+  "models": {
+    "vanilla_rnn": {
+      "macro_f1": 0.7105853864120334,
+      "accuracy": 0.7107537688442211,
+      "per_class": {
+        "negative": {
+          "precision": 0.7194608256107835,
+          "recall": 0.6884320838371625,
+          "f1-score": 0.7036045314109166,
+          "support": 2481.0
+        },
+        "positive": {
+          "precision": 0.7028066128412149,
+          "recall": 0.7329591018444266,
+          "f1-score": 0.7175662414131502,
+          "support": 2494.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1708,
+          773
+        ],
+        [
+          666,
+          1828
+        ]
+      ]
+    },
+    "lstm": {
+      "macro_f1": 0.7601651191568544,
+      "accuracy": 0.7614070351758794,
+      "per_class": {
+        "negative": {
+          "precision": 0.8029026217228464,
+          "recall": 0.6912535268037082,
+          "f1-score": 0.7429066493393979,
+          "support": 2481.0
+        },
+        "positive": {
+          "precision": 0.7301866854526242,
+          "recall": 0.8311948676824379,
+          "f1-score": 0.7774235889743109,
+          "support": 2494.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1715,
+          766
+        ],
+        [
+          421,
+          2073
+        ]
+      ]
+    }
+  },
+  "paired_correctness": {
+    "both_correct": 3123,
+    "rnn_only_correct": 413,
+    "lstm_only_correct": 665,
+    "both_wrong": 774
+  },
+  "cpu_batch_one_latency": {
+    "review_ids": [
+      "train/pos/9033_9.txt",
+      "train/neg/10613_3.txt",
+      "train/pos/6067_10.txt",
+      "train/pos/933_10.txt",
+      "train/pos/2494_10.txt",
+      "train/neg/1912_4.txt",
+      "train/pos/10450_10.txt",
+      "train/neg/5994_3.txt",
+      "train/pos/8250_8.txt",
+      "train/neg/6594_1.txt",
+      "train/neg/10936_3.txt",
+      "train/neg/9049_3.txt",
+      "train/neg/4163_3.txt",
+      "train/pos/792_8.txt",
+      "train/neg/11799_2.txt",
+      "train/pos/11056_10.txt",
+      "train/neg/10081_1.txt",
+      "train/neg/1885_1.txt",
+      "train/pos/11739_8.txt",
+      "train/neg/7346_1.txt",
+      "train/pos/5053_8.txt",
+      "train/neg/574_4.txt",
+      "train/neg/1804_2.txt",
+      "train/neg/7174_1.txt",
+      "train/neg/12011_4.txt",
+      "train/neg/3633_4.txt",
+      "train/pos/2873_10.txt",
+      "train/neg/11628_4.txt",
+      "train/pos/6531_8.txt",
+      "train/neg/10640_3.txt",
+      "train/neg/3921_1.txt",
+      "train/pos/3551_8.txt",
+      "train/pos/8134_10.txt",
+      "train/pos/7491_7.txt",
+      "train/pos/11968_10.txt",
+      "train/pos/4715_9.txt",
+      "train/pos/10886_10.txt",
+      "train/neg/6077_1.txt",
+      "train/pos/5259_9.txt",
+      "train/neg/7581_2.txt",
+      "train/pos/4041_7.txt",
+      "train/neg/1208_4.txt",
+      "train/pos/6724_8.txt",
+      "train/pos/4232_7.txt",
+      "train/pos/6477_7.txt",
+      "train/neg/8902_3.txt",
+      "train/pos/11585_10.txt",
+      "train/neg/3692_1.txt"
+    ],
+    "warmup_reviews": 8,
+    "timing_scope": "forward on pre-encoded review",
+    "models": {
+      "vanilla_rnn": {
+        "median_milliseconds": 2.45355,
+        "p90_milliseconds": 3.33152
+      },
+      "lstm": {
+        "median_milliseconds": 1.04985,
+        "p90_milliseconds": 1.7730400000000004
+      }
+    }
+  },
+  "memory_task": {
+    "seed": 404,
+    "distractor_counts": [
+      0,
+      1,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "batch_size": 32,
+    "evaluation_examples_per_distance": 256,
+    "rounds": 80,
+    "learning_rate": 0.003,
+    "gradient_clip": 1.0,
+    "training": {
+      "Vanilla RNN": {
+        "updates": 640,
+        "clipped_updates": 4,
+        "median_preclip_norm": 0.005178733030334115,
+        "max_preclip_norm": 18.459701538085938
+      },
+      "LSTM": {
+        "updates": 640,
+        "clipped_updates": 1,
+        "median_preclip_norm": 0.002471348154358566,
+        "max_preclip_norm": 1.2275162935256958
+      }
+    }
+  }
+}
