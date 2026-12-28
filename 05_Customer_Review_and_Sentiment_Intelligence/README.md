@@ -58,6 +58,12 @@ On the official IMDb test split, TF–IDF led at **0.8644 macro F1** and the GRU
 
 [Executed notebook](07_Locked_Sentiment_Benchmark.ipynb) · [Benchmark summary](Artifacts/session07_locked_benchmark/benchmark_summary.csv) · [Frozen Amazon sample](Artifacts/session07_locked_benchmark/amazon_sample_manifest.csv) · [Session report](PROJECT_REPORT.md#session-07--what-transferred-to-product-reviews)
 
+## Session 08 · Review Desk
+
+Review Desk runs the frozen TF–IDF and GRU together. It shows their negative scores side by side and ranks CSV complaints at the shared **50%** cutoff. TF–IDF is the default queue because it caught more negative-rated All Beauty reviews in Session 07. Switch the ranking to GRU or view all scored rows. [Example CSV](feedback_web/example_reviews.csv) · [Complaint queue preview](Artifacts/session08_feedback_demo/complaint_queue.png)
+
+![Review Desk comparing TF–IDF and GRU on a leaking-package review](Artifacts/session08_feedback_demo/review_desk.png)
+
 ## Reproduce Session 01
 
 1. From this directory, install the notebook dependencies into your Python environment with `python -m pip install -r requirements.txt`.
@@ -91,3 +97,16 @@ Keep the IMDb archive and Session 01–05 artifacts in place, then run all cells
 1. Keep the IMDb archive and the frozen Session 01–06 artifacts in place. Use the All Beauty source path and SHA-256 in the [benchmark lock](Artifacts/session07_locked_benchmark/benchmark_lock.json). The sampler accepts the official compressed archive or the authors’ pinned plain JSONL file. [Amazon release and schema](https://amazon-reviews-2023.github.io/) · [Pinned author-hosted file](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/blob/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/All_Beauty.jsonl)
 2. Run `python prepare_amazon_sample.py` from this folder. It reconstructs the seeded sample and verifies the existing lock and manifest byte for byte.
 3. Run all cells in `07_Locked_Sentiment_Benchmark.ipynb`. The notebook verifies the source files, sample rows, and checkpoint hashes before scoring. Predictions and metrics go to `Artifacts/session07_locked_benchmark/`.
+
+## Run Review Desk
+
+From the project directory, install the existing requirements and start the local server.
+
+```shell
+python -m pip install -r requirements.txt
+python feedback_demo.py
+```
+
+Open [Review Desk](http://127.0.0.1:7861). Use **Single review** to paste a review or try an example. Use **CSV batch** to upload a UTF-8 file of up to 1,000 rows and 2 MiB. Use `review_text` as the text column. The aliases `review` and `text` also work. The queue skips empty text and displays the original CSV record number, counting the header as row 1. To try it immediately, choose **Run example CSV**.
+
+The app loads the model and preprocessing files already in the repository. Long reviews use the first 256 tokens and display a truncation message. [Session 08 verification](Artifacts/session08_feedback_demo/demo_verification.json)
