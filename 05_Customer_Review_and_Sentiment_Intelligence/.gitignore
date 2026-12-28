@@ -7,3 +7,4 @@ Dataset/
 !Artifacts/session05_bidirectional_lstm/*.csv
 !Artifacts/session06_gru/*.csv
 !Artifacts/session07_locked_benchmark/*.csv
+!feedback_web/example_reviews.csv

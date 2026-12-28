@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review Desk · Customer feedback</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to feedback</a>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Review Desk</span>
+    </div>
+    <nav aria-label="Review input">
+      <button type="button" class="nav-button" data-view="single" aria-pressed="true" aria-controls="single">
+        <span class="nav-icon icon-review" aria-hidden="true"></span> Single review
+      </button>
+      <button type="button" class="nav-button" data-view="batch" aria-pressed="false" aria-controls="batch">
+        <span class="nav-icon icon-batch" aria-hidden="true"></span> CSV batch
+      </button>
+    </nav>
+    <div class="model-status" aria-live="polite">
+      <span id="ready-indicator" class="status-dot" aria-hidden="true"></span>
+      <div><strong id="ready-text">Connecting to models</strong><small>Local TF–IDF and GRU</small></div>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    <header class="page-header">
+      <div>
+        <h1>Customer feedback</h1>
+        <p>Compare sentiment scores and prioritize reviews that may need a response.</p>
+      </div>
+      <div class="cutoff" aria-label="Complaint cutoff">
+        <span class="cutoff-mark" aria-hidden="true"></span>
+        <div><strong id="cutoff-value">50%</strong><small>Negative score cutoff</small></div>
+      </div>
+    </header>
+
+    <div id="single" class="view">
+      <div class="single-grid">
+        <section class="panel" aria-labelledby="review-title">
+          <div class="panel-heading">
+            <h2 id="review-title">Check a review</h2>
+            <p>Paste a customer review or choose an example.</p>
+          </div>
+          <form id="review-form" novalidate>
+            <label for="review-text">Review text</label>
+            <textarea id="review-text" rows="7" spellcheck="false" aria-describedby="review-error"
+              placeholder="Paste review text here"></textarea>
+            <p id="review-error" class="error" role="alert" hidden></p>
+            <div class="review-actions">
+              <button class="primary" type="submit" id="run-review">Analyze review <span aria-hidden="true">→</span></button>
+              <button class="secondary" type="button" id="clear-review">Clear</button>
+            </div>
+          </form>
+          <div class="examples">
+            <span>Try an example</span>
+            <div class="example-buttons">
+              <button type="button" data-example="complaint">Leaking package</button>
+              <button type="button" data-example="mixed">Mixed feedback</button>
+              <button type="button" data-example="positive">Happy customer</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel comparison" aria-labelledby="comparison-title">
+          <div class="panel-heading">
+            <h2 id="comparison-title">Model comparison</h2>
+            <p>Higher negative scores indicate a likely complaint.</p>
+          </div>
+          <p id="single-status" class="empty-state" role="status">Analyze a review to compare scores.</p>
+          <div id="single-results" hidden>
+            <div class="score-grid">
+              <article class="score-card" id="score-tfidf" aria-label="TF–IDF result">
+                <h3>TF–IDF</h3>
+                <span class="model-kind">Bag of words</span>
+                <div class="score-value"></div>
+                <div class="score-label">Negative score</div>
+                <div class="score-track">
+                  <progress max="1" value="0" aria-label="TF–IDF negative score"></progress>
+                  <span class="threshold-line" aria-hidden="true"></span>
+                </div>
+                <span class="decision"></span>
+              </article>
+              <article class="score-card" id="score-gru" aria-label="GRU result">
+                <h3>GRU</h3>
+                <span class="model-kind">Recurrent model</span>
+                <div class="score-value"></div>
+                <div class="score-label">Negative score</div>
+                <div class="score-track">
+                  <progress max="1" value="0" aria-label="GRU negative score"></progress>
+                  <span class="threshold-line" aria-hidden="true"></span>
+                </div>
+                <span class="decision"></span>
+              </article>
+            </div>
+            <div id="review-outcome" class="outcome" role="status"></div>
+            <p id="token-details" class="token-details"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="batch" class="view" hidden>
+      <section class="panel upload-panel" aria-labelledby="batch-title">
+        <div class="panel-heading">
+          <h2 id="batch-title">Analyze a CSV</h2>
+          <p>Include a <code>review_text</code> column. Upload up to 1,000 rows and 2 MiB.</p>
+        </div>
+        <form id="batch-form" novalidate>
+          <label for="csv-file">Review CSV</label>
+          <input id="csv-file" type="file" accept=".csv,text/csv" aria-describedby="batch-error">
+          <p id="batch-error" class="error" role="alert" hidden></p>
+          <div class="review-actions">
+            <button type="submit" class="primary" id="run-csv">Analyze CSV <span aria-hidden="true">→</span></button>
+            <button type="button" class="secondary" id="run-sample">Run example CSV</button>
+            <a class="text-link" href="/example_reviews.csv" download>Download example</a>
+          </div>
+        </form>
+        <p id="batch-status" class="batch-status" role="status"></p>
+      </section>
+
+      <div id="batch-results" hidden>
+        <div class="overview" aria-label="Batch summary">
+          <div><small>Reviews scored</small><strong id="batch-count"></strong></div>
+          <div><small id="flagged-label">Flagged by TF–IDF</small><strong id="batch-flagged"></strong></div>
+          <div><small>Model disagreements</small><strong id="batch-disagreements"></strong></div>
+        </div>
+        <section class="panel queue-panel" aria-labelledby="queue-title">
+          <div class="queue-heading">
+            <div class="panel-heading">
+              <h2 id="queue-title">Complaint queue</h2>
+              <p id="queue-description">Highest negative scores first.</p>
+            </div>
+            <div class="queue-controls">
+              <label>Rank by
+                <select id="rank-by"><option value="tfidf">TF–IDF</option><option value="gru">GRU</option></select>
+              </label>
+              <label>Show
+                <select id="show-rows"><option value="flagged">Flagged reviews</option><option value="all">All reviews</option></select>
+              </label>
+            </div>
+          </div>
+          <div class="queue-content">
+            <p id="queue-empty" class="empty-state" hidden>No reviews crossed the cutoff for this model.</p>
+            <table class="queue-table" id="queue-table">
+              <thead><tr><th scope="col">Rank</th><th scope="col">Review</th><th scope="col">TF–IDF</th><th scope="col">GRU</th></tr></thead>
+              <tbody id="queue-body"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pagination" hidden>
+            <p id="page-details" aria-live="polite"></p>
+            <div>
+              <button type="button" class="secondary" id="prev-page">Previous</button>
+              <button type="button" class="secondary" id="next-page">Next</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
