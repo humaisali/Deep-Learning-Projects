@@ -1,0 +1,56 @@
+{
+  "url": "http://127.0.0.1:7861",
+  "threshold": 0.5,
+  "token_window": 256,
+  "benchmark_replay": {
+    "imdb": {
+      "reviews": 24,
+      "max_absolute_score_difference": {
+        "tfidf": 0.0,
+        "gru": 2.376480101595746e-08
+      },
+      "all_labels_match": true,
+      "both_queue_orders_verified": true
+    },
+    "amazon": {
+      "reviews": 29,
+      "max_absolute_score_difference": {
+        "tfidf": 0.0,
+        "gru": 5.8199310259965387e-08
+      },
+      "all_labels_match": true,
+      "both_queue_orders_verified": true
+    }
+  },
+  "browser": {
+    "viewport_widths": [
+      375,
+      768,
+      850,
+      1024,
+      1440
+    ],
+    "reduced_motion": true,
+    "empty_and_tokenless_review_errors": true,
+    "unknown_and_truncation_visible": true,
+    "csv_upload_with_bom_and_multiline": true,
+    "empty_csv_rows_skipped": true,
+    "invalid_csv_header_error": true,
+    "rank_switch_and_full_list_verified": true,
+    "queue_pagination_verified": true,
+    "browser_script_errors": [],
+    "example_batch": {
+      "scored": 8,
+      "tfidf_flagged": 2,
+      "gru_flagged": 2,
+      "disagreements": 2
+    }
+  },
+  "http_cpu_timing": {
+    "scope": "loopback POST raw text to both scores and JSON response",
+    "warmup_requests": 8,
+    "timed_requests": 24,
+    "median_ms": 20.01,
+    "p90_ms": 28.109
+  }
+}
